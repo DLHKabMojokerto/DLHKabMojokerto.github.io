@@ -207,7 +207,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <span class="section-title">Data Diri</span>
 </div>
 <div class="grid">
-<div class="field full"><label for="field-jenis">Jenis Permohonan <span class="req">*</span></label><select id="field-jenis" name="jenis" required><option value="" disabled selected>Pilih jenis permohonan</option><option>Magang</option><option>Penelitian</option></select></div>
+<div class="field full"><label for="field-jenis">Jenis Permohonan <span class="req">*</span></label><select id="field-jenis" name="jenis" required><option value="" disabled selected>Pilih jenis permohonan</option><option>Magang</option><option>Penelitian</option></select><p id="magangLaptopNote" hidden style="border:1px solid #e8d8a8;background:#fff8e6;color:#72561b;padding:12px 14px;border-radius:10px;margin:4px 0 0;line-height:1.5"><strong>Persyaratan wajib magang:</strong> Peserta wajib menyediakan dan membawa laptop pribadi selama pelaksanaan magang.</p></div>
 <div class="field full">
 <label for="field-nama">Nama Lengkap <span class="req">*</span></label>
 <input autocomplete="name" id="field-nama" name="nama" required="" type="text"/>
@@ -313,6 +313,9 @@ fieldGuide.querySelectorAll('button[data-field]').forEach(b=>b.addEventListener(
 }));
 fieldGuide.addEventListener('close',()=>fieldSelect.focus());
 
+const jenisSelect=document.getElementById('field-jenis'),laptopNote=document.getElementById('magangLaptopNote');
+function updateLaptopNote(){laptopNote.hidden=jenisSelect.value!=='Magang';}
+jenisSelect.addEventListener('change',updateLaptopNote);updateLaptopNote();
 let sending=false,finished=false;
 form.addEventListener('submit',async e=>{
  e.preventDefault();
