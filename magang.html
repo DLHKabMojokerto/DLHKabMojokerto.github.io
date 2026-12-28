@@ -157,6 +157,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .footer{color:#547166;border-color:#dfe9df}
 @media(max-width:720px){.simpul-hero{grid-template-columns:1fr;gap:24px;padding:32px 0}.simpul-steps{padding:20px}.hero-copy p.lede{font-size:14px}}
 
+
+/* SIMPUL — panduan bidang */
+.field-guide-link{align-self:flex-start;border:0;padding:4px 0;background:transparent;color:#176b58;font:inherit;font-size:.88rem;font-weight:700;text-decoration:underline;cursor:pointer;text-align:left;}
+#fieldGuide{width:min(850px,calc(100% - 28px));max-height:88dvh;overflow:auto;border:1px solid #cbded4;border-radius:20px;padding:24px;color:#19483d;background:#f7faf7;box-shadow:0 18px 70px #153d3955;}
+#fieldGuide::backdrop{background:#142f2a99;}
+.guide-header{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.guide-header h2{font-size:clamp(1.3rem,3vw,1.8rem);margin:0 0 6px;color:#135747}
+.guide-header p,.guide-footer{font-size:.9rem;line-height:1.5;color:#4d655b;margin:0;}
+.guide-close{font:inherit;font-weight:700;border:1px solid #cbded4;border-radius:9px;background:white;color:#19483d;padding:7px 12px;cursor:pointer;flex-shrink:0;}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.guide-card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #d5e4db;border-radius:14px;background:white;}
+.guide-card h3{font-size:1rem;line-height:1.35;margin:0;color:#155c4a;}
+.guide-card p{font-size:.9rem;line-height:1.5;margin:0;color:#344b41;}
+.guide-card small{font-size:.8rem;line-height:1.4;color:#486e5c;}
+.guide-pick{align-self:flex-start;margin-top:auto;font:inherit;font-size:.85rem;font-weight:700;padding:9px 13px;border:0;border-radius:8px;background:#176b58;color:white;cursor:pointer;}
+.guide-pick:hover{background:#114d40}
+.guide-footer{margin-top:15px;}
+@media(max-width:600px){#fieldGuide{padding:17px;border-radius:14px}.guide-grid{grid-template-columns:1fr;}.guide-header{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -243,18 +262,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <input aria-label="Tanggal selesai kegiatan" id="field-selesai" name="selesai" required="" type="date"/>
 </div>
 <div class="field full">
-<label for="field-bidang">Bidang yang Diminati</label>
-<select id="field-bidang" name="bidang">
-<option disabled="" selected="" value="">Opsional — pilih bidang</option>
+<label for="field-bidang">Bidang Tujuan <span class="req">*</span></label>
+<select id="field-bidang" name="bidang" required>
+<option disabled="" selected="" value="">Pilih bidang tujuan</option>
 <option>Bidang Penaatan dan Peningkatan Kapasitas Lingkungan Hidup</option>
 <option>Bidang Tata Lingkungan</option>
 <option>Bidang Pengendalian Pencemaran dan Kerusakan Lingkungan Hidup</option>
 <option>Bidang Pengelolaan Sampah, Limbah Bahan Berbahaya dan Beracun</option>
 <option>Sekretariat</option>
 <option>UPTD Laboratorium Lingkungan</option>
-<option>Belum tahu / fleksibel</option>
+<option value="__panduan__">Belum yakin? Bantu saya memilih</option>
 </select>
-<p class="hint">Kami akan menyesuaikan penempatan sesuai kebutuhan bidang.</p>
+<button type="button" class="field-guide-link" id="openFieldGuide">Belum yakin? Kenali tugas setiap bidang.</button><p class="hint">Pilihan bidang wajib diisi sebelum mengirim permohonan.</p>
 </div>
 </div>
 </div>
@@ -263,6 +282,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button id="submitBtn" type="submit">Kirim Pendaftaran</button>
 </div>
 </form>
+<dialog id="fieldGuide" aria-labelledby="fieldGuideTitle"><div class="guide-header"><div><h2 id="fieldGuideTitle">Kenali bidang di DLH</h2><p>Pilih unit yang paling sesuai dengan tujuan magang atau penelitianmu. Penempatan tetap menunggu persetujuan unit terkait.</p></div><button type="button" class="guide-close" id="guideClose" aria-label="Tutup panduan">Tutup ×</button></div><div class="guide-grid"><article class="guide-card"><h3>Penaatan &amp; kapasitas lingkungan</h3><p>Pengaduan dan sengketa lingkungan, kepatuhan usaha terhadap persetujuan lingkungan, pembinaan dan edukasi lingkungan.</p><small>Contoh minat: Hukum lingkungan, kebijakan, edukasi, pengawasan.</small><button type="button" class="guide-pick" data-field="Bidang Penaatan dan Peningkatan Kapasitas Lingkungan Hidup" aria-label="Pilih Bidang Penaatan dan Peningkatan Kapasitas Lingkungan Hidup">Pilih bidang ini →</button></article><article class="guide-card"><h3>Tata lingkungan</h3><p>Kajian lingkungan strategis, perencanaan perlindungan lingkungan, kajian dampak dan pemeliharaan lingkungan.</p><small>Contoh minat: KLHS, kajian dampak, data sumber daya alam.</small><button type="button" class="guide-pick" data-field="Bidang Tata Lingkungan" aria-label="Pilih Bidang Tata Lingkungan">Pilih bidang ini →</button></article><article class="guide-card"><h3>Pengendalian pencemaran</h3><p>Pemantauan mutu air, udara dan tanah, pencegahan serta penanganan pencemaran dan pemulihan lingkungan.</p><small>Contoh minat: Kualitas lingkungan, perubahan iklim, pemulihan.</small><button type="button" class="guide-pick" data-field="Bidang Pengendalian Pencemaran dan Kerusakan Lingkungan Hidup" aria-label="Pilih Bidang Pengendalian Pencemaran dan Kerusakan Lingkungan Hidup">Pilih bidang ini →</button></article><article class="guide-card"><h3>Sampah &amp; limbah B3</h3><p>Pengurangan dan penanganan sampah, daur ulang, pengelolaan fasilitas persampahan serta pembinaan pengelolaan limbah B3.</p><small>Contoh minat: Bank sampah, 3R, TPA/TPST, limbah B3.</small><button type="button" class="guide-pick" data-field="Bidang Pengelolaan Sampah, Limbah Bahan Berbahaya dan Beracun" aria-label="Pilih Bidang Pengelolaan Sampah, Limbah Bahan Berbahaya dan Beracun">Pilih bidang ini →</button></article><article class="guide-card"><h3>Sekretariat</h3><p>Koordinasi kegiatan, perencanaan, keuangan, kepegawaian, administrasi umum dan hubungan masyarakat.</p><small>Contoh minat: Administrasi publik, akuntansi, teknologi informasi.</small><button type="button" class="guide-pick" data-field="Sekretariat" aria-label="Pilih Sekretariat">Pilih bidang ini →</button></article><article class="guide-card"><h3>Laboratorium lingkungan</h3><p>Pelayanan pengujian contoh lingkungan, pengambilan sampel dan analisis parameter di laboratorium.</p><small>Contoh minat: Kimia, biologi, teknik lingkungan, pengujian sampel.</small><button type="button" class="guide-pick" data-field="UPTD Laboratorium Lingkungan" aria-label="Pilih UPTD Laboratorium Lingkungan">Pilih bidang ini →</button></article></div><p class="guide-footer">Ringkasan tugas dan fungsi; contoh minat bukan jaminan ketersediaan kuota atau kegiatan. <a href="https://dlh.mojokertokab.go.id/halaman/tugas-pokok-dan-fungsi-1558618077" target="_blank" rel="noopener noreferrer">Lihat tugas dan fungsi DLH</a>.</p></dialog>
   <div class="receipt" id="receipt">
     <div class="tick">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke="#2F4A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -280,6 +300,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <footer class="wrap footer"><span>SIMPUL — Sistem Informasi Magang dan Penelitian untuk Lingkungan · DLH Kabupaten Mojokerto</span><a href="index.html">Kembali ke Beranda →</a></footer>
 <script>
 const form=document.getElementById('magangForm'),btn=document.getElementById('submitBtn'),err=document.getElementById('errorMsg'),receipt=document.getElementById('receipt'),ref=document.getElementById('refCode'),receiptMessage=document.getElementById('receiptMessage');
+
+const fieldSelect=document.getElementById('field-bidang'),fieldGuide=document.getElementById('fieldGuide');
+const allowedFields=new Set(Array.from(fieldSelect.options).map(o=>o.value).filter(v=>v&&v!=='__panduan__'));
+function showFieldGuide(){if(!fieldGuide.open)fieldGuide.showModal();}
+fieldSelect.addEventListener('change',()=>{if(fieldSelect.value==='__panduan__'){fieldSelect.value='';showFieldGuide();}});
+document.getElementById('openFieldGuide').addEventListener('click',showFieldGuide);
+document.getElementById('guideClose').addEventListener('click',()=>fieldGuide.close());
+fieldGuide.querySelectorAll('button[data-field]').forEach(b=>b.addEventListener('click',()=>{
+ if(!allowedFields.has(b.dataset.field))return;
+ fieldSelect.value=b.dataset.field;fieldGuide.close();
+}));
+fieldGuide.addEventListener('close',()=>fieldSelect.focus());
+
 let sending=false,finished=false;
 form.addEventListener('submit',async e=>{
  e.preventDefault();
@@ -287,6 +320,7 @@ form.addEventListener('submit',async e=>{
  err.textContent='';
  if(!form.reportValidity())return;
  const d=Object.fromEntries(new FormData(form));
+ if(!allowedFields.has(d.bidang)){fieldSelect.value="";err.textContent="Pilih salah satu bidang tujuan sebelum melanjutkan.";showFieldGuide();return;}
  if(d.selesai<d.mulai){err.textContent='Tanggal selesai tidak boleh sebelum tanggal mulai.';return;}
  sending=true;btn.disabled=true;btn.textContent='Mengirim pendaftaran…';
  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),45000);
