@@ -1,0 +1,18 @@
+{
+  "station_id": "KABUPATEN_MOJOKERTO",
+  "station_name": "Kabupaten Mojokerto Mojosari",
+  "source_url": "https://ispu.kemenlh.go.id/internal/web/site/stasiun/kabupaten_mojokerto",
+  "observed_at": "2026-10-20T13:00:00+07:00",
+  "ispu": 81,
+  "category": "SEDANG",
+  "critical_parameter": "PM2.5",
+  "parameters": {
+    "pm10": 48,
+    "pm25": 81,
+    "so2": 43,
+    "co": 8,
+    "o3": 4,
+    "no2": 15,
+    "hc": null
+  }
+}
