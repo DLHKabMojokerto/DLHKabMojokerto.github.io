@@ -2,422 +2,244 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pilah Sampah — Game Edukasi DLH Kabupaten Mojokerto</title>
-<link rel="icon" type="image/png" href="logo.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf0e0">
+<title>Pilah Sampah! | Game Edukasi DLH Kabupaten Mojokerto</title>
+<link rel="icon" type="image/png" href="logo.png">
 <style>
-  :root{
-    --sky:#BFE6EE;
-    --sky-deep:#7FC8D9;
-    --organik:#5FAE52;
-    --organik-dark:#3E7C36;
-    --anorganik:#3C8FC2;
-    --anorganik-dark:#2A6690;
-    --b3:#E2574C;
-    --b3-dark:#A83A31;
-    --sun:#FFC93C;
-    --ink:#2B3A2E;
-    --white:#FFFFFF;
-    --cloud:#F6FBFC;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;overflow-x:hidden;}
-  body{
-    font-family:'Nunito', sans-serif;
-    color:var(--ink);
-    background:linear-gradient(180deg, var(--sky) 0%, var(--sky-deep) 100%);
-    min-height:100vh;
-  }
-  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 24px;}
-
-  .masthead{
-    display:flex;align-items:center;gap:10px;
-    background:rgba(255,255,255,0.55);
-    border-radius:999px;
-    padding:8px 16px 8px 8px;
-    margin-bottom:16px;
-    width:fit-content;
-  }
-  .masthead img{width:28px;height:28px;object-fit:contain;border-radius:50%;background:var(--white);padding:2px;}
-  .masthead span{font-size:11.5px;font-weight:700;color:var(--organik-dark);letter-spacing:.02em;}
-
-  h1{
-    font-family:'Baloo 2', sans-serif;
-    font-weight:800;
-    font-size:clamp(26px,7vw,36px);
-    line-height:1.05;
-    margin:0 0 6px;
-    color:var(--organik-dark);
-    text-shadow:2px 2px 0 rgba(255,255,255,.6);
-  }
-  .lede{font-size:14.5px;color:#2B4A32;line-height:1.5;margin:0 0 18px;max-width:46ch;}
-
-  .hud{
-    display:flex;gap:10px;margin-bottom:18px;
-  }
-  .hud-chip{
-    background:var(--white);
-    border-radius:16px;
-    padding:10px 14px;
-    flex:1;
-    text-align:center;
-    box-shadow:0 4px 0 rgba(0,0,0,0.08);
-  }
-  .hud-chip .num{font-family:'Baloo 2', sans-serif;font-weight:700;font-size:22px;color:var(--organik-dark);}
-  .hud-chip .lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7A8A7D;}
-
-  .board{
-    background:var(--cloud);
-    border-radius:24px;
-    padding:18px;
-    box-shadow:0 8px 0 rgba(0,0,0,0.08);
-    margin-bottom:18px;
-    min-height:220px;
-  }
-  .board-title{
-    font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
-    color:#7A8A7D;margin:0 0 12px;text-align:center;
-  }
-  .items{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(84px,1fr));
-    gap:10px;
-  }
-  .item{
-    background:var(--white);
-    border:2px solid transparent;
-    border-radius:16px;
-    padding:12px 6px 10px;
-    text-align:center;
-    cursor:pointer;
-    transition:transform .12s ease, border-color .12s ease;
-    user-select:none;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .item .emoji{font-size:30px;display:block;margin-bottom:4px;}
-  .item .label{font-size:11px;font-weight:700;color:var(--ink);line-height:1.2;}
-  .item:active{transform:scale(0.94);}
-  .item.selected{
-    border-color:var(--sun);
-    transform:translateY(-4px);
-    box-shadow:0 6px 0 rgba(255,201,60,0.5);
-  }
-  .item.wrong{animation:shake .35s ease;}
-  @keyframes shake{
-    0%,100%{transform:translateX(0);}
-    25%{transform:translateX(-6px);}
-    75%{transform:translateX(6px);}
-  }
-  .item.gone{display:none;}
-
-  .bins{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:10px;
-  }
-  .bin{
-    border:none;
-    border-radius:18px;
-    padding:16px 8px 14px;
-    text-align:center;
-    cursor:pointer;
-    color:var(--white);
-    font-family:'Nunito', sans-serif;
-    transition:transform .12s ease;
-    box-shadow:0 5px 0 rgba(0,0,0,0.18);
-  }
-  .bin:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,0.18);}
-  .bin .icon{font-size:28px;display:block;margin-bottom:4px;}
-  .bin .name{font-weight:800;font-size:13px;}
-  .bin.organik{background:var(--organik);}
-  .bin.anorganik{background:var(--anorganik);}
-  .bin.b3{background:var(--b3);}
-  .bin.bump{animation:bump .3s ease;}
-  @keyframes bump{
-    0%{transform:scale(1);}
-    40%{transform:scale(1.08);}
-    100%{transform:scale(1);}
-  }
-
-  .toast{
-    text-align:center;
-    font-family:'Baloo 2', sans-serif;
-    font-weight:700;
-    font-size:14px;
-    min-height:22px;
-    margin:12px 0 4px;
-    color:var(--organik-dark);
-  }
-  .toast.wrong-msg{color:var(--b3-dark);}
-
-  .info-toggle{
-    display:inline-block;
-    background:rgba(255,255,255,0.7);
-    border-radius:999px;
-    padding:6px 14px;
-    font-size:12px;
-    font-weight:700;
-    color:var(--anorganik-dark);
-    cursor:pointer;
-    margin-bottom:18px;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .info-panel{
-    display:none;
-    background:var(--white);
-    border-radius:16px;
-    padding:16px;
-    margin:-10px 0 18px;
-    font-size:13px;
-    line-height:1.6;
-  }
-  .info-panel.show{display:block;}
-  .info-panel b{color:var(--organik-dark);}
-
-  .end-screen{
-    display:none;
-    background:var(--white);
-    border-radius:24px;
-    padding:32px 24px;
-    text-align:center;
-    box-shadow:0 8px 0 rgba(0,0,0,0.08);
-  }
-  .end-screen.show{display:block;}
-  .end-screen .medal{font-size:56px;margin-bottom:8px;}
-  .end-screen h2{font-family:'Baloo 2', sans-serif;font-weight:800;font-size:24px;color:var(--organik-dark);margin:0 0 6px;}
-  .end-screen p{font-size:14px;color:#4A5A4E;line-height:1.6;margin:0 0 22px;}
-  .end-screen button{
-    font-family:'Baloo 2', sans-serif;
-    font-weight:700;font-size:14px;
-    background:var(--organik);color:var(--white);
-    border:none;border-radius:999px;
-    padding:12px 28px;cursor:pointer;
-    box-shadow:0 5px 0 var(--organik-dark);
-  }
-  .end-screen button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--organik-dark);}
-
-  .game-area{display:block;}
-  .game-area.hidden{display:none;}
-
-  footer{
-    text-align:center;font-size:11px;color:#2B4A32;
-    opacity:.7;margin-top:20px;font-weight:700;
-  }
+:root{color-scheme:light;--ink:#203b2a;--green:#245b3b;--muted:#667364;--paper:#fbfaf3;--line:#d6decf;--organic:#509854;--recycle:#337eae;--hazard:#b9443f}
+*{box-sizing:border-box}
+body{margin:0;background:#eaf0e0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overscroll-behavior-y:contain}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #ecad45;outline-offset:3px}
+button:disabled{cursor:default;opacity:.55}
+main{max-width:1000px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:9px;color:#244b35;font-size:11px;font-weight:650;line-height:1.4}
+.brand img{width:31px;height:35px;object-fit:contain}
+.back{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;padding:10px 0}
+.intro{text-align:left;margin-bottom:14px;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.kicker{font-size:10px;letter-spacing:.13em;color:#64815a;font-weight:800;text-transform:uppercase;margin:0 0 4px}
+h1{font-size:clamp(27px,5vw,46px);line-height:1.02;margin:0 0 6px;font-weight:850;letter-spacing:-.055em}
+.intro p:last-child{font-size:13px;color:var(--muted);line-height:1.45;margin:0;max-width:55ch}
+.badge{display:inline-flex;border:1px solid #c9d7b8;align-self:center;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:750;white-space:nowrap;color:#456444;background:#f9faee}
+.game{background:var(--paper);border:1px solid #cbdac1;border-radius:23px;padding:12px;box-shadow:0 12px 38px #31512b10}
+.hud{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:3px;align-items:center;margin:0 2px 10px}
+.stat{padding:6px 7px;min-width:0;border-right:1px solid #dce4d5;line-height:1.1}
+.stat:last-child{border:0}
+.stat small{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#74826d;font-weight:750}
+.stat strong{display:block;font-size:clamp(19px,4vw,30px);font-weight:850;margin-top:3px;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.stat .sub{font-size:10px;font-weight:650;color:#788775;letter-spacing:0}
+.progress{height:6px;border-radius:8px;background:#e0e9d8;margin:0 4px 10px;overflow:hidden}
+.progress div{height:100%;background:#619549;border-radius:8px;transition:width .22s ease;width:0}
+.stage{position:relative;width:100%;overflow:hidden;border-radius:16px;border:2px solid #55885a;background:#a9ce88;isolation:isolate}
+canvas{display:block;width:100%;height:auto;aspect-ratio:740/550;touch-action:none;user-select:none;max-width:100%}
+.overlay{position:absolute;z-index:4;inset:0;display:flex;align-items:center;justify-content:center;background:#16392980;backdrop-filter:blur(3px);padding:14px}
+.overlay[hidden]{display:none}
+.dialog{background:#fbfaf3;color:var(--ink);border-radius:19px;padding:19px 18px;text-align:center;max-width:360px;width:100%;box-shadow:0 10px 25px #142d2638}
+.dialog h2{margin:0 0 4px;font-size:clamp(22px,4vw,32px);letter-spacing:-.05em}
+.dialog p{font-size:13px;color:#526452;line-height:1.45;margin:8px 0 16px}
+.dialog .medal{font-size:36px;line-height:1;margin:0 0 8px}
+.dialog-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.primary,.secondary{font-weight:750;font-size:13px;border-radius:11px;padding:11px 13px;border:1px solid transparent}
+.primary{color:white;background:var(--green)}
+.secondary{color:var(--green);background:#e9efde;border-color:#d4ddca}
+.status-area{display:flex;align-items:center;justify-content:space-between;min-height:50px;gap:10px;padding:10px 3px 2px}
+.hint{min-width:0;flex:1;line-height:1.3}
+.hint strong{display:block;font-size:13px;font-weight:800}
+.hint span{display:block;color:#667463;font-size:11px;margin-top:3px}
+.held{white-space:normal;min-width:60px;max-width:45%;font-size:11px;color:#666f5f;background:#edf1e5;border:1px solid #d8e1d0;border-radius:10px;padding:6px 8px;font-weight:650;line-height:1.25;text-align:right}
+.held b{display:block;font-size:12px;color:var(--green);margin-top:2px}
+.toast{display:block;min-height:38px;margin:8px 0 0;padding:9px 11px;font-size:12px;font-weight:700;background:#edf3e8;border-radius:10px;color:#2c593a;line-height:1.3}
+.toast[data-state="error"]{background:#ffefdc;color:#944627}
+.toast[data-state="success"]{background:#dcf0d9;color:#23653a}
+.controls{display:grid;grid-template-columns:minmax(112px,1fr) 1.3fr minmax(112px,1fr);align-items:center;gap:10px;margin-top:10px;padding:7px 2px 4px}
+.joy-group,.action-group{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.joy{width:116px;height:116px;position:relative;touch-action:none;user-select:none;border-radius:50%;background:#e0e9d4;border:2px solid #c0d0b3;box-shadow:inset 0 4px 10px #203b2a17;display:grid;place-items:center;cursor:grab}
+.joy:active{cursor:grabbing}
+.joy span{position:absolute;font-weight:850;color:#78916e;font-size:16px;line-height:1;pointer-events:none}
+.joy .up{top:7px}.joy .down{bottom:7px}.joy .left{left:10px}.joy .right{right:10px}
+.knob{width:54px;height:54px;border-radius:50%;background:linear-gradient(#749568,#53764c);border:2px solid #436740;box-shadow:0 4px 6px #213f3950;pointer-events:none;position:absolute;left:29px;top:29px;transform:translate(0,0)}
+.control-caption{font-size:10px;line-height:1;color:#687966;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+.key-guide{font-size:12px;color:#667664;line-height:1.5;text-align:center}
+.key-guide strong{display:block;margin-bottom:4px;color:#284c37}
+kbd{font:inherit;color:#3b5a40;font-size:11px;display:inline-block;background:white;border:1px solid #c9d9c2;box-shadow:0 2px #c9d9c2;border-radius:4px;padding:2px 5px;margin:1px}
+.action{width:110px;height:84px;border:2px solid #194d32;border-radius:25px;background:#28643f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 0 #133f2a;font-weight:850;font-size:13px;touch-action:manipulation}
+.action:active{transform:translateY(3px);box-shadow:0 2px 0 #133f2a}
+.action .action-icon{font-size:23px;line-height:1}
+.action.ready{background:#346f42;box-shadow:0 5px 0 #234d30,0 0 0 4px #d9eac6}
+.tools{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.tools button{border:1px solid #d5ddcc;color:#426246;background:#eff2e9;border-radius:9px;font-size:11px;font-weight:700;padding:7px 9px;touch-action:manipulation}
+.guide{margin-top:14px;padding:14px;line-height:1.5;border-top:1px solid #ccd9c4}
+.guide summary{font-size:13px;font-weight:800;cursor:pointer;color:var(--green)}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.categories article{font-size:12px;color:#57685b;border-left:4px solid var(--c);padding:3px 9px}
+.categories strong{display:block;color:var(--c)}
+.note{font-size:11px;color:#647463;margin:12px 0 0}
+footer{text-align:center;padding:18px 4px 6px;font-size:10px;font-weight:650;color:#73806f}
+@media(max-width:620px){
+main{padding:9px 10px 18px}.top{margin-bottom:13px}.brand img{width:26px;height:30px}.intro{margin-bottom:10px}.intro p:last-child{font-size:11.5px}.intro .badge{display:none}
+.game{padding:8px;border-radius:15px}.hud{margin:0 0 5px}.stat{padding:4px 5px}.stat small{font-size:8px}.stat strong{font-size:21px}.progress{margin-bottom:7px}.stage{border-radius:10px}
+.status-area{padding:8px 0 0;min-height:42px}.hint strong{font-size:12px}.hint span{font-size:10px}.held{font-size:9px;padding:5px}.held b{font-size:11px}.toast{font-size:11px;margin-top:6px;min-height:32px;padding:7px}
+.controls{grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;padding:6px 0 4px}.key-guide{grid-column:1/-1;grid-row:2;font-size:10px;display:none}.joy{width:110px;height:110px}.knob{left:26px;top:26px}.action{width:108px;height:76px}
+.categories{grid-template-columns:1fr;gap:8px}.guide{padding:12px 5px}.dialog{padding:12px}.dialog p{font-size:11px;margin:6px 0 10px}.dialog .medal{font-size:27px}.dialog h2{font-size:22px}.primary,.secondary{font-size:11px;padding:9px 10px}
+}
+@media (max-width:420px){.status-area{gap:5px}.stat .sub{font-size:9px}}
+@media (prefers-reduced-motion: reduce){.progress div{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <div class="masthead">
-    <img src="logo.png" alt="Logo DLH">
-    <span>Dinas Lingkungan Hidup<br>Kabupaten Mojokerto</span>
-  </div>
-
-  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;font-family:'Nunito', sans-serif;font-weight:700;font-size:12px;color:var(--organik-dark);text-decoration:none;margin-bottom:12px;">&larr; Menu Utama</a>
-  <br>
-
-  <h1>🗑️ Pilah Sampah!</h1>
-  <p class="lede">Tap sampahnya, terus tap tong yang benar. Yuk buktikan kamu jago pilah sampah!</p>
-
-  <div class="info-toggle" id="infoToggle">❓ Apa bedanya Organik, Anorganik, B3?</div>
-  <div class="info-panel" id="infoPanel">
-    <p><b>🟢 Organik</b> — sampah sisa makhluk hidup yang bisa terurai alami, misalnya sisa makanan, daun, dan kulit buah.</p>
-    <p><b>🔵 Anorganik</b> — sampah yang sulit terurai tapi bisa didaur ulang, misalnya plastik, kertas, kaca, dan kaleng.</p>
-    <p><b>🔴 B3 (Bahan Berbahaya &amp; Beracun)</b> — sampah yang berbahaya bagi lingkungan dan kesehatan, misalnya baterai, lampu bekas, dan oli bekas. Harus dibuang terpisah, tidak boleh dicampur sampah biasa.</p>
-  </div>
-
-  <div class="game-area" id="gameArea">
-    <div class="hud">
-      <div class="hud-chip"><div class="num" id="scoreNum">0</div><div class="lbl">Skor</div></div>
-      <div class="hud-chip"><div class="num" id="roundNum">1/15</div><div class="lbl">Sampah</div></div>
-      <div class="hud-chip"><div class="num" id="streakNum">0</div><div class="lbl">Beruntun</div></div>
-    </div>
-
-    <div class="board">
-      <p class="board-title">Tap sampah yang mau dipilah</p>
-      <div class="items" id="itemsGrid"></div>
-    </div>
-
-    <p class="toast" id="toast">Pilih salah satu sampah di atas ⬆️</p>
-
-    <div class="bins">
-      <button class="bin organik" data-bin="organik"><span class="icon">🍃</span><span class="name">Organik</span></button>
-      <button class="bin anorganik" data-bin="anorganik"><span class="icon">♻️</span><span class="name">Anorganik</span></button>
-      <button class="bin b3" data-bin="b3"><span class="icon">☣️</span><span class="name">B3</span></button>
-    </div>
-  </div>
-
-  <div class="end-screen" id="endScreen">
-    <div class="medal" id="endMedal">🏆</div>
-    <h2 id="endTitle">Mantap!</h2>
-    <p id="endDesc">Kamu berhasil memilah sampah dengan baik.</p>
-    <button id="restartBtn">Main Lagi</button>
-  </div>
-
-  <footer>DLH Kabupaten Mojokerto — Game Edukasi Pilah Sampah</footer>
+<main>
+<header class="top">
+<div class="brand"><img src="logo.png" alt="Lambang Kabupaten Mojokerto"><span>Dinas Lingkungan Hidup<br>Kabupaten Mojokerto</span></div>
+<a class="back" href="ruang-main.html">← Ruang Main</a>
+</header>
+<section class="intro">
+<div><p class="kicker">Game edukasi · Misi lingkungan</p><h1>Pilah Sampah!</h1><p>Jadilah petugas kebersihan. Kelilingi taman, kumpulkan sampah dan masukkan ke tempat yang benar.</p></div>
+<span class="badge">🌿 Misi Taman Bersih</span>
+</section>
+<section class="game" aria-label="Permainan pilah sampah">
+<div class="hud">
+<div class="stat"><small>Skor</small><strong id="scoreNum">0 <span class="sub">poin</span></strong></div>
+<div class="stat"><small>Terpilah</small><strong id="roundNum">0/15</strong></div>
+<div class="stat"><small>Beruntun</small><strong id="streakNum">0</strong></div>
+<div class="stat"><small>Misi</small><strong id="waveNum">1/3</strong></div>
 </div>
-
+<div class="progress" role="progressbar" aria-label="Sampah terpilah" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><div id="progress"></div></div>
+<div class="stage" id="stage">
+<canvas id="park" width="740" height="550" tabindex="0" role="img" aria-label="Peta permainan taman. Gunakan WASD atau joystick untuk bergerak, E untuk mengambil dan membuang sampah. Tempat sampah berada di bagian atas peta."></canvas>
+<div class="overlay" id="overlay" hidden>
+<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogText"><div class="medal" id="dialogIcon">⏸️</div><h2 id="dialogTitle">Jeda</h2><p id="dialogText"></p><div class="dialog-actions"><button class="primary" id="dialogPrimary">Lanjutkan</button><button class="secondary" id="dialogSecondary">Ulangi</button></div></div>
+</div>
+</div>
+<div class="status-area"><div class="hint"><strong id="nearTitle">Cari sampah terdekat</strong><span id="nearSub">Arahkan karakter ke sampah di taman.</span></div><div class="held" id="held">Sedang membawa<b id="heldLabel">—</b></div></div>
+<div class="toast" role="status" aria-live="polite" id="toast">Gerakkan petugas dengan joystick atau WASD. Dekati sampah, lalu tekan Ambil.</div>
+<div class="controls">
+<div class="joy-group"><div role="group" aria-label="Joystick sentuh" class="joy" id="joystick"><span class="up">↑</span><span class="down">↓</span><span class="left">←</span><span class="right">→</span><div class="knob" id="knob"></div></div><span class="control-caption">Joystick</span></div>
+<div class="key-guide"><strong>Kontrol keyboard</strong><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><br><kbd>E</kbd> / <kbd>Spasi</kbd> ambil &amp; pilah<br><kbd>P</kbd> jeda</div>
+<div class="action-group"><button class="action" type="button" id="actionBtn"><span class="action-icon" id="actionIcon">✋</span><span id="actionLabel">Ambil</span></button><span class="control-caption">Aksi · E</span></div>
+</div>
+<div class="tools"><button type="button" id="pauseBtn">⏸ Jeda</button><button type="button" id="resetBtn">↻ Ulangi</button></div>
+</section>
+<details class="guide" open><summary>Kenali 3 jenis sampah</summary>
+<div class="categories">
+<article style="--c:var(--organic)"><strong>● Organik</strong>Sisa makhluk hidup yang dapat terurai alami, seperti daun, sisa makanan dan kulit buah.</article>
+<article style="--c:var(--recycle)"><strong>● Anorganik</strong>Plastik, kertas, kaca dan kaleng. Pilah agar dapat ditangani atau didaur ulang sesuai jenisnya.</article>
+<article style="--c:var(--hazard)"><strong>● B3</strong>Bahan berbahaya dan beracun, termasuk baterai, lampu, cat, oli dan limbah elektronik. Pisahkan dari sampah biasa.</article>
+</div>
+<p class="note">⚠️ Ini permainan simulasi. Di dunia nyata, jangan menyentuh sampah B3 tanpa perlindungan dan pendampingan petugas/dewasa; serahkan ke tempat pengumpulan khusus.</p>
+</details>
+<footer>DLH Kabupaten Mojokerto · Edukasi lingkungan</footer>
+</main>
 <script>
-  const ALL_ITEMS = [
-    {emoji:'🍌', label:'Kulit pisang', bin:'organik'},
-    {emoji:'🍚', label:'Sisa nasi', bin:'organik'},
-    {emoji:'🍂', label:'Daun kering', bin:'organik'},
-    {emoji:'🍗', label:'Tulang ayam', bin:'organik'},
-    {emoji:'🥚', label:'Kulit telur', bin:'organik'},
-    {emoji:'🥬', label:'Sisa sayur', bin:'organik'},
-    {emoji:'🍾', label:'Botol plastik', bin:'anorganik'},
-    {emoji:'🥫', label:'Kaleng minuman', bin:'anorganik'},
-    {emoji:'📦', label:'Kardus bekas', bin:'anorganik'},
-    {emoji:'📰', label:'Kertas koran', bin:'anorganik'},
-    {emoji:'🛍️', label:'Kantong plastik', bin:'anorganik'},
-    {emoji:'🫙', label:'Botol kaca', bin:'anorganik'},
-    {emoji:'🔋', label:'Baterai bekas', bin:'b3'},
-    {emoji:'💡', label:'Lampu bekas', bin:'b3'},
-    {emoji:'🧪', label:'Botol pestisida', bin:'b3'},
-    {emoji:'🎨', label:'Kaleng cat', bin:'b3'},
-    {emoji:'📱', label:'Elektronik rusak', bin:'b3'},
-    {emoji:'🛢️', label:'Oli bekas', bin:'b3'},
-  ];
-
-  const ROUND_SIZE = 15;
-  let roundItems = [];
-  let selectedIndex = null;
-  let score = 0;
-  let streak = 0;
-  let answered = 0;
-
-  const itemsGrid = document.getElementById('itemsGrid');
-  const scoreNum = document.getElementById('scoreNum');
-  const roundNum = document.getElementById('roundNum');
-  const streakNum = document.getElementById('streakNum');
-  const toast = document.getElementById('toast');
-  const gameArea = document.getElementById('gameArea');
-  const endScreen = document.getElementById('endScreen');
-  const endMedal = document.getElementById('endMedal');
-  const endTitle = document.getElementById('endTitle');
-  const endDesc = document.getElementById('endDesc');
-
-  function shuffle(arr){
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function startGame(){
-    roundItems = shuffle(ALL_ITEMS).slice(0, ROUND_SIZE);
-    score = 0; streak = 0; answered = 0; selectedIndex = null;
-    scoreNum.textContent = '0';
-    streakNum.textContent = '0';
-    roundNum.textContent = '1/' + ROUND_SIZE;
-    toast.textContent = 'Pilih salah satu sampah di atas ⬆️';
-    toast.classList.remove('wrong-msg');
-    gameArea.classList.remove('hidden');
-    endScreen.classList.remove('show');
-    renderItems();
-  }
-
-  function renderItems(){
-    itemsGrid.innerHTML = '';
-    roundItems.forEach((it, idx) => {
-      const div = document.createElement('div');
-      div.className = 'item';
-      div.dataset.idx = idx;
-      div.innerHTML = `<span class="emoji">${it.emoji}</span><span class="label">${it.label}</span>`;
-      div.addEventListener('click', () => selectItem(idx, div));
-      itemsGrid.appendChild(div);
-    });
-  }
-
-  function selectItem(idx, el){
-    if (el.classList.contains('gone')) return;
-    document.querySelectorAll('.item').forEach(i => i.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedIndex = idx;
-    toast.textContent = 'Sekarang tap tong yang benar ⬇️';
-    toast.classList.remove('wrong-msg');
-  }
-
-  document.querySelectorAll('.bin').forEach(bin => {
-    bin.addEventListener('click', () => {
-      if (selectedIndex === null) {
-        toast.textContent = 'Tap sampahnya dulu ya ⬆️';
-        return;
-      }
-      const item = roundItems[selectedIndex];
-      const el = itemsGrid.querySelector(`[data-idx="${selectedIndex}"]`);
-      bin.classList.remove('bump');
-      void bin.offsetWidth;
-      bin.classList.add('bump');
-
-      if (item.bin === bin.dataset.bin) {
-        score += 10;
-        streak += 1;
-        toast.textContent = '✅ Tepat! ' + item.label + ' memang ' + capitalize(item.bin) + '.';
-        toast.classList.remove('wrong-msg');
-        el.classList.add('gone');
-        answered += 1;
-      } else {
-        streak = 0;
-        el.classList.add('wrong');
-        setTimeout(() => el.classList.remove('wrong'), 350);
-        toast.textContent = '❌ Bukan itu. ' + item.label + ' seharusnya masuk ' + capitalize(item.bin) + '.';
-        toast.classList.add('wrong-msg');
-      }
-
-      scoreNum.textContent = score;
-      streakNum.textContent = streak;
-      selectedIndex = null;
-      document.querySelectorAll('.item').forEach(i => i.classList.remove('selected'));
-
-      if (answered >= ROUND_SIZE) {
-        setTimeout(showEnd, 500);
-      } else {
-        roundNum.textContent = (answered + 1) + '/' + ROUND_SIZE;
-      }
-    });
-  });
-
-  function capitalize(s){
-    if (s === 'b3') return 'B3';
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  }
-
-  function showEnd(){
-    gameArea.classList.add('hidden');
-    endScreen.classList.add('show');
-    const max = ROUND_SIZE * 10;
-    if (score === max) {
-      endMedal.textContent = '🏆';
-      endTitle.textContent = 'Sempurna!';
-      endDesc.textContent = 'Semua sampah berhasil dipilah dengan benar. Kamu jagoan pilah sampah!';
-    } else if (score >= max * 0.7) {
-      endMedal.textContent = '🌟';
-      endTitle.textContent = 'Keren banget!';
-      endDesc.textContent = 'Skor kamu ' + score + ' dari ' + max + '. Sedikit lagi sempurna!';
-    } else if (score >= max * 0.4) {
-      endMedal.textContent = '🌱';
-      endTitle.textContent = 'Lumayan!';
-      endDesc.textContent = 'Skor kamu ' + score + ' dari ' + max + '. Yuk coba lagi biar makin jago!';
-    } else {
-      endMedal.textContent = '💪';
-      endTitle.textContent = 'Ayo Coba Lagi!';
-      endDesc.textContent = 'Skor kamu ' + score + ' dari ' + max + '. Baca dulu penjelasan kategorinya di atas, yuk!';
-    }
-  }
-
-  document.getElementById('restartBtn').addEventListener('click', startGame);
-
-  document.getElementById('infoToggle').addEventListener('click', () => {
-    document.getElementById('infoPanel').classList.toggle('show');
-  });
-
-  startGame();
+'use strict';
+const W=740,H=550,ROUND_SIZE=15,SPEED=234,PICK_R=56,BIN_R=69;
+const ALL_ITEMS=[
+{emoji:'🍌',label:'Kulit pisang',bin:'organik'},{emoji:'🍚',label:'Sisa nasi',bin:'organik'},{emoji:'🍂',label:'Daun kering',bin:'organik'},{emoji:'🍗',label:'Tulang ayam',bin:'organik'},{emoji:'🥚',label:'Kulit telur',bin:'organik'},{emoji:'🥬',label:'Sisa sayur',bin:'organik'},
+{emoji:'🍾',label:'Botol plastik',bin:'anorganik'},{emoji:'🥫',label:'Kaleng minuman',bin:'anorganik'},{emoji:'📦',label:'Kardus bekas',bin:'anorganik'},{emoji:'📰',label:'Kertas koran',bin:'anorganik'},{emoji:'🛍️',label:'Kantong plastik',bin:'anorganik'},{emoji:'🫙',label:'Botol kaca',bin:'anorganik'},
+{emoji:'🔋',label:'Baterai bekas',bin:'b3'},{emoji:'💡',label:'Lampu bekas',bin:'b3'},{emoji:'🧪',label:'Botol pestisida',bin:'b3'},{emoji:'🎨',label:'Kaleng cat',bin:'b3'},{emoji:'📱',label:'Elektronik rusak',bin:'b3'},{emoji:'🛢️',label:'Oli bekas',bin:'b3'}];
+const BINS=[
+{id:'organik',label:'Organik',icon:'🍃',x:168,y:106,color:'#4c9955',dark:'#347142',light:'#85c77a'},
+{id:'anorganik',label:'Anorganik',icon:'♻',x:370,y:106,color:'#428db9',dark:'#2e659a',light:'#91cbe5'},
+{id:'b3',label:'B3',icon:'!',x:572,y:106,color:'#c6544a',dark:'#963c38',light:'#e9a095'}];
+const LOCATIONS=[{x:120,y:246},{x:279,y:229},{x:465,y:255},{x:620,y:272},{x:202,y:419},{x:372,y:359},{x:548,y:433},{x:356,y:489},{x:88,y:385},{x:650,y:410}];
+const el=id=>document.getElementById(id),canvas=el('park'),ctx=canvas.getContext('2d');
+const keySet=new Set(),joy={id:null,x:0,y:0},player={x:370,y:450,face:1,moving:false,walk:0};
+let round=[],items=[],held=null,score=0,done=0,streak=0,mistakes=0,wave=0,mode='play',frameTime=0,lastHint='',scale=1,dialogChoice='pause',frozenMode='play';
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+function shuffle(input){const arr=input.slice();for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+function categoryName(id){return BINS.find(b=>b.id===id).label}
+function toast(message,state=''){el('toast').textContent=message;el('toast').dataset.state=state}
+function resetInputs(){keySet.clear();if(joy.id!==null){try{el('joystick').releasePointerCapture(joy.id)}catch{}}joy.id=null;joy.x=joy.y=0;el('knob').style.transform='translate(0px,0px)'}
+function syncHud(){el('scoreNum').innerHTML=score+' <span class="sub">poin</span>';el('roundNum').textContent=done+'/'+ROUND_SIZE;el('streakNum').textContent=streak;el('waveNum').textContent=Math.min(wave+1,3)+'/3';el('progress').style.width=(done/ROUND_SIZE*100)+'%';el('progress').parentElement.setAttribute('aria-valuenow',String(done));el('heldLabel').textContent=held?held.emoji+' '+held.label:'—'}
+function populateWave(){const loc=shuffle(LOCATIONS).slice(0,5);items=round.slice(wave*5,wave*5+5).map((item,i)=>({...item,...loc[i],active:true,id:wave*5+i}));}
+function startGame(){resetInputs();round=shuffle(BINS.flatMap(bin=>shuffle(ALL_ITEMS.filter(x=>x.bin===bin.id)).slice(0,5)));score=done=streak=mistakes=wave=0;held=null;player.x=370;player.y=450;player.face=1;player.walk=0;player.moving=false;mode='play';lastHint='';populateWave();closeDialog();syncHud();toast('Gerakkan petugas dengan joystick atau WASD. Dekati sampah, lalu tekan Ambil.');updateHint()}
+function nearest(list,maxDistance){let target=null,distance=maxDistance;for(const item of list){const d=dist(player,item);if(d<=distance){target=item;distance=d}}return target}
+function updateHint(){const near=held?nearest(BINS,BIN_R):nearest(items.filter(it=>it.active),PICK_R);
+const title=held?(near?'Pilah ke tong '+near.label:'Bawa ke salah satu tong'):near?'Dekat: '+near.emoji+' '+near.label:'Cari sampah terdekat';
+const sub=held?(near?'Tekan Pilah kalau kategorinya tepat.':'Pilih kategori yang tepat, lalu tekan Pilah.'):(near?'Tekan Ambil untuk membawa sampah.':'Arahkan karakter ke sampah di taman.');
+const signature=title+'|'+sub+'|'+!!near+'|'+!!held;if(signature===lastHint)return;lastHint=signature;el('nearTitle').textContent=title;el('nearSub').textContent=sub;el('actionLabel').textContent=held?'Pilah':'Ambil';el('actionIcon').textContent=held?'↥':'✋';el('actionBtn').setAttribute('aria-label',held?'Pilah sampah ke tong terdekat':'Ambil sampah terdekat');el('actionBtn').classList.toggle('ready',!!near)}
+function action(){if(mode!=='play')return;
+if(!held){const near=nearest(items.filter(x=>x.active),PICK_R);if(!near){toast('Dekati salah satu sampah dulu, ya.');return}held=near;near.active=false;toast('Kamu membawa '+held.label+'. Cari tong yang tepat.');syncHud();updateHint();return}
+const bin=nearest(BINS,BIN_R);if(!bin){toast('Dekati salah satu tong sampah di bagian atas taman.');return}
+if(bin.id!==held.bin){streak=0;mistakes++;toast('Belum tepat! '+held.label+' termasuk '+categoryName(held.bin)+'. Coba tong yang benar.','error');syncHud();return}
+score+=10;done++;streak++;const label=held.label;held=null;toast('Mantap! '+label+' masuk tong '+bin.label+'. +10 poin','success');
+if(done===ROUND_SIZE){syncHud();showFinish();return}
+if(done%5===0){wave++;populateWave();toast('Misi '+(wave+1)+' dimulai! Ada 5 sampah baru yang harus dipilah.','success')}
+syncHud();updateHint()}
+function closeDialog(){el('overlay').hidden=true;el('pauseBtn').textContent='⏸ Jeda';el('actionBtn').disabled=false}
+function openDialog(choice){resetInputs();dialogChoice=choice;el('overlay').hidden=false;el('actionBtn').disabled=true;
+const d=el('dialogPrimary'),s=el('dialogSecondary');s.hidden=false;
+if(choice==='pause'){mode='pause';el('dialogIcon').textContent='⏸️';el('dialogTitle').textContent='Jeda dulu';el('dialogText').textContent='Permainanmu tetap tersimpan sampai kamu melanjutkannya.';d.textContent='Lanjutkan';s.textContent='Ulangi misi'}
+if(choice==='reset'){if(mode!=='reset')frozenMode=mode;mode='reset';el('dialogIcon').textContent='↻';el('dialogTitle').textContent='Ulangi permainan?';el('dialogText').textContent='Skor dan progres saat ini akan kembali ke awal.';d.textContent='Ya, ulangi';s.textContent='Batal'}
+if(choice==='finish'){mode='finish';el('dialogIcon').textContent=mistakes===0?'🏆':'🌱';el('dialogTitle').textContent=mistakes===0?'Taman bersih sempurna!':'Taman sudah bersih!';el('dialogText').textContent='Kamu memilah 15/15 sampah dan meraih '+score+' poin. '+(mistakes===0?'Tanpa salah pilih tong. Hebat!':'Ada '+mistakes+' percobaan yang belum tepat. Yuk ingat kategorinya!');d.textContent='Main lagi';s.textContent='Tutup hasil'}
+el('pauseBtn').textContent=mode==='pause'?'▶ Lanjutkan':'⏸ Jeda';d.focus({preventScroll:true})}
+function showFinish(){openDialog('finish');toast('Misi selesai. Semua sampah sudah dipilah!','success')}
+function resume(){mode='play';closeDialog();resetInputs();canvas.focus({preventScroll:true})}
+function pause(){if(mode==='play')openDialog('pause');else if(mode==='pause')resume()}
+el('actionBtn').addEventListener('click',action);el('pauseBtn').addEventListener('click',pause);el('resetBtn').addEventListener('click',()=>openDialog('reset'));
+el('dialogPrimary').addEventListener('click',()=>{if(dialogChoice==='pause')resume();else startGame()});
+el('dialogSecondary').addEventListener('click',()=>{if(dialogChoice==='pause'){openDialog('reset')}else if(dialogChoice==='reset'){if(frozenMode==='pause')openDialog('pause');else if(frozenMode==='finish')openDialog('finish');else resume()}else{el('overlay').hidden=true;el('actionBtn').disabled=true;el('resetBtn').focus({preventScroll:true})}});
+const movementKeys=new Set(['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright']);
+const normalized=e=>e.key.toLowerCase();
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const key=normalized(e);if(movementKeys.has(key)&&mode==='play'){e.preventDefault();keySet.add(key);return}
+if((key==='p'||key==='escape')&&!e.repeat){if(mode==='play'||mode==='pause'){e.preventDefault();pause()}else if(mode==='reset'&&key==='escape'){e.preventDefault();el('dialogSecondary').click()}return}
+if(mode==='play'&&(key==='e'||(key===' '&&!['BUTTON','SUMMARY','A'].includes(e.target.tagName)))){e.preventDefault();if(!e.repeat)action()}});
+document.addEventListener('keyup',e=>keySet.delete(normalized(e)));
+window.addEventListener('blur',resetInputs);document.addEventListener('visibilitychange',()=>{if(document.hidden){resetInputs();if(mode==='play')openDialog('pause')}});
+const joystick=el('joystick');
+function joyMove(e){const b=joystick.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),rad=b.width*.31,magnitude=Math.hypot(dx,dy),f=magnitude>rad?rad/magnitude:1;
+const x=dx*f,y=dy*f;joy.x=x/rad;joy.y=y/rad;el('knob').style.transform='translate('+x+'px,'+y+'px)'}
+joystick.addEventListener('pointerdown',e=>{if(mode!=='play'||joy.id!==null)return;e.preventDefault();joy.id=e.pointerId;joystick.setPointerCapture(e.pointerId);joyMove(e)});
+joystick.addEventListener('pointermove',e=>{if(e.pointerId===joy.id){e.preventDefault();joyMove(e)}});
+function endJoy(e){if(e.pointerId!==joy.id)return;joy.id=null;joy.x=joy.y=0;el('knob').style.transform='translate(0px,0px)'}
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])joystick.addEventListener(evt,endJoy);
+function update(dt){if(mode!=='play'){player.moving=false;return}
+let x=joy.x+(keySet.has('d')||keySet.has('arrowright')?1:0)-(keySet.has('a')||keySet.has('arrowleft')?1:0),y=joy.y+(keySet.has('s')||keySet.has('arrowdown')?1:0)-(keySet.has('w')||keySet.has('arrowup')?1:0);
+const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}player.moving=m>.08;
+if(player.moving){player.x=clamp(player.x+x*SPEED*dt,25,W-25);player.y=clamp(player.y+y*SPEED*dt,48,H-25);if(Math.abs(x)>.12)player.face=x>0?1:-1;player.walk+=dt*11}
+updateHint()}
+function rr(x,y,w,h,r,fill,stroke,line=1){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke()}}
+function ellipse(x,y,rx,ry,c){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function line(x,y,x2,y2,c,w){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke()}
+function txt(t,x,y,size=16,c='#264535',weight=700,textAlign='center'){ctx.font=weight+' '+size+'px system-ui,-apple-system,Segoe UI,sans-serif';ctx.textAlign=textAlign;ctx.textBaseline='middle';ctx.fillStyle=c;ctx.fillText(t,x,y)}
+function emoji(t,x,y,size){ctx.font=size+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y)}
+function tree(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ellipse(5,9,29,12,'#3b763b24');rr(-5,-18,11,27,3,'#815f3c');ellipse(-13,-23,22,23,'#579a4e');ellipse(13,-26,22,23,'#468646');ellipse(0,-38,25,22,'#71ad5a');ellipse(-7,-44,12,8,'#91c578');ctx.restore()}
+function bench(x,y){ellipse(0+x,y+11,26,7,'#426c3b24');rr(x-26,y-9,52,13,3,'#9b7347');rr(x-26,y+6,52,9,3,'#bf935b');line(x-17,y+13,x-17,y+21,'#6d543c',4);line(x+17,y+13,x+17,y+21,'#6d543c',4)}
+function flower(x,y,i){const c=['#f7d77b','#fff2b5','#e5a5a5'][i%3];line(x,y,x,y+8,'#5b9754',2);ellipse(x-3,y,3,4,c);ellipse(x+3,y,3,4,c);ellipse(x,y-4,3,4,c);ellipse(x,y,2,3,'#c99a48')}
+function background(){
+rr(0,0,W,H,0,'#a8cc83');
+for(let row=0;row<11;row++)for(let col=0;col<15;col++){const x=col*51+((row*7)%23),y=row*50+15;ellipse(x,y,1.5,1.8,'#7eab63');if((row+col)%3===0)line(x+4,y+2,x+8,y-5,'#92bb70',1.5)}
+rr(54,44,632,116,23,'#cbd9a3','#91b476',2);rr(102,57,536,91,18,'#dbdfb4');
+rr(338,151,64,399,29,'#d5deab');rr(39,309,662,60,25,'#d5deab');
+for(let i=0;i<18;i++){const y=177+i*19;line(350,y,390,y,'#c8d5a0',1)}
+for(let i=0;i<27;i++){const x=55+i*24;line(x,320,x,357,'#c8d5a0',1)}
+ellipse(100,186,49,13,'#8dbb73');ellipse(638,184,48,13,'#8dbb73');
+tree(34,102,.8);tree(706,107,.8);tree(42,501,.9);tree(699,510,.9);tree(686,211,.65);tree(53,214,.68);
+bench(245,173);bench(490,173);
+for(let i=0;i<12;i++){flower(72+i*14,518+(i%2)*8,i);flower(488+i*14,518+(i%2)*8,i+1)}
+rr(247,12,246,28,14,'#e8efcf','#b0c894');txt('TAMAN BERSIH • DLH',W/2,26,15,'#426c3c',825);
+txt('STASIUN PILAH',W/2,164,11,'#74915d',800);
+}
+function drawBin(b,near){const x=b.x,y=b.y;if(near){ellipse(x,y+17,50,30,'#fff2a280');ctx.strokeStyle='#fbdd72';ctx.lineWidth=3;ctx.setLineDash([7,6]);ctx.beginPath();ctx.ellipse(x,y+12,50,32,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}
+ellipse(x+3,y+26,33,11,'#3e754821');rr(x-28,y-36,56,63,5,b.dark);rr(x-25,y-35,49,58,4,b.color);rr(x-31,y-42,62,12,4,b.light,b.dark,2);rr(x-13,y-47,26,5,3,b.dark);rr(x-19,y-26,38,33,6,'#ffffffda');if(b.id==='b3'){txt('!',x,y-9,28,b.dark,900)}else{emoji(b.icon,x,y-9,24)}for(let i=-13;i<=13;i+=13)line(x+i,y+12,x+i,y+17,b.dark,2);rr(x-40,y+31,80,23,8,'#f9f7e8',b.dark,1.7);txt(b.label,x,y+43,14,b.dark,850)}
+function drawTrash(it,near){const x=it.x,y=it.y;ellipse(x,y+15,28,8,'#4c79332b');if(near){ellipse(x,y,33,33,'#fff2b988');ctx.strokeStyle='#e6ba50';ctx.lineWidth=2.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(x,y,32,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}
+ellipse(x,y,23,23,'#f9f7e7');emoji(it.emoji,x,y-1,30);ctx.font='700 12px system-ui';const width=Math.max(51,ctx.measureText(it.label).width+15);rr(x-width/2,y+25,width,20,8,'#fffcf2','#9ebd84',1);txt(it.label,x,y+35,12,'#34523c',700)}
+function drawPlayer(){const x=player.x,y=player.y,bob=player.moving?Math.sin(player.walk)*1.8:0,step=player.moving?Math.sin(player.walk)*4:0;
+ellipse(x,y+13,22,8,'#28502d38');ctx.save();ctx.translate(x,y+bob);ctx.scale(player.face,1);
+rr(-12,-1+step,10,24,4,'#314e43');rr(3,-1-step,10,24,4,'#314e43');rr(-13,18+step,13,7,3,'#34423b');rr(1,18-step,13,7,3,'#34423b');
+line(-12,-13,-20,2,'#456f50',8);line(12,-13,20,2,'#456f50',8);ellipse(-21,4,4,5,'#e2e6dc');ellipse(20,4,4,5,'#e2e6dc');
+rr(-15,-23,30,29,8,'#e2cf92','#657856',1.2);rr(-6,-23,12,28,2,'#51814d');rr(-12,-6,24,4,2,'#fbf3c3');rr(-10,-12,8,6,2,'#b7a97a');rr(3,-12,8,6,2,'#b7a97a');
+ellipse(0,-30,12,13,'#c58e60');rr(-12,-43,24,12,5,'#416c42');rr(-15,-36,31,5,2,'#315e36');ellipse(-4,-29,1.5,2,'#2d3327');ellipse(4,-29,1.5,2,'#2d3327');line(-3,-24,3,-24,'#835d3d',1);
+ctx.restore();if(held){ellipse(x+21,y-32,19,19,'#fffaea');emoji(held.emoji,x+21,y-31,23)}else{rr(x-22,y-62,44,17,8,'#214e38');txt('KAMU',x,y-53.5,10,'#fff',850)}}
+function render(){ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,W,H);background();const near=held?nearest(BINS,BIN_R):nearest(items.filter(x=>x.active),PICK_R);
+for(const bin of BINS)drawBin(bin,near===bin);for(const item of items){if(item.active)drawTrash(item,near===item)}drawPlayer();}
+function resizeCanvas(){const ratio=Math.min(2,Math.max(1,window.devicePixelRatio||1));if(scale!==ratio||canvas.width!==Math.round(W*ratio)){scale=ratio;canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}}
+window.addEventListener('resize',resizeCanvas);
+function tick(now){const dt=frameTime?Math.min((now-frameTime)/1000,.05):0;frameTime=now;update(dt);render();requestAnimationFrame(tick)}
+resizeCanvas();startGame();requestAnimationFrame(tick);
 </script>
 </body>
 </html>

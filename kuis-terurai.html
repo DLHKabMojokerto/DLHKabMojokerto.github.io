@@ -2,315 +2,225 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Berapa Lama Terurai? — Kuis Edukasi DLH Kabupaten Mojokerto</title>
-<link rel="icon" type="image/png" href="logo.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eaf0e0">
+<title>Tebak Umur Sampah | DLH Kabupaten Mojokerto</title>
+<link rel="icon" type="image/png" href="logo.png">
 <style>
-  :root{
-    --sky:#BFE6EE; --sky-deep:#7FC8D9;
-    --organik:#5FAE52; --organik-dark:#3E7C36;
-    --anorganik:#3C8FC2; --anorganik-dark:#2A6690;
-    --b3:#E2574C; --b3-dark:#A83A31;
-    --sun:#FFC93C; --ink:#2B3A2E; --white:#FFFFFF; --cloud:#F6FBFC;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;overflow-x:hidden;}
-  body{
-    font-family:'Nunito', sans-serif; color:var(--ink);
-    background:linear-gradient(180deg, var(--sky) 0%, var(--sky-deep) 100%);
-    min-height:100vh;
-  }
-  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 24px;}
-  .back-link{
-    display:inline-flex;align-items:center;gap:6px;
-    font-family:'Nunito', sans-serif;font-weight:700;font-size:12px;
-    color:var(--organik-dark);text-decoration:none;margin-bottom:12px;
-  }
-  .masthead{
-    display:flex;align-items:center;gap:10px;
-    background:rgba(255,255,255,0.55);border-radius:999px;padding:8px 16px 8px 8px;
-    margin-bottom:16px;width:fit-content;
-  }
-  .masthead img{width:28px;height:28px;object-fit:contain;border-radius:50%;background:var(--white);padding:2px;}
-  .masthead span{font-size:11.5px;font-weight:700;color:var(--organik-dark);letter-spacing:.02em;}
-  h1{
-    font-family:'Baloo 2', sans-serif;font-weight:800;font-size:clamp(24px,6.5vw,34px);
-    line-height:1.05;margin:0 0 6px;color:var(--organik-dark);
-    text-shadow:2px 2px 0 rgba(255,255,255,.6);
-  }
-  .lede{font-size:14.5px;color:#2B4A32;line-height:1.5;margin:0 0 18px;max-width:46ch;}
-
-  .hud{display:flex;gap:10px;margin-bottom:18px;}
-  .hud-chip{background:var(--white);border-radius:16px;padding:10px 14px;flex:1;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,0.08);}
-  .hud-chip .num{font-family:'Baloo 2', sans-serif;font-weight:700;font-size:22px;color:var(--organik-dark);}
-  .hud-chip .lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7A8A7D;}
-
-  .quiz-card{
-    background:var(--cloud);border-radius:24px;padding:22px 20px;
-    box-shadow:0 8px 0 rgba(0,0,0,0.08);margin-bottom:18px;
-  }
-  .item-display{text-align:center;margin-bottom:18px;}
-  .item-display .emoji{font-size:56px;display:block;margin-bottom:6px;}
-  .item-display .label{font-family:'Baloo 2', sans-serif;font-weight:700;font-size:19px;color:var(--ink);}
-  .question-text{text-align:center;font-size:13.5px;font-weight:700;color:#5B6A5E;margin:0 0 16px;}
-
-  .options{display:flex;flex-direction:column;gap:10px;}
-  .option{
-    background:var(--white);border:2px solid transparent;border-radius:14px;
-    padding:13px 16px;text-align:left;font-family:'Nunito', sans-serif;font-weight:700;
-    font-size:14px;color:var(--ink);cursor:pointer;transition:transform .1s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .option:active{transform:scale(0.98);}
-  .option.correct{background:var(--organik);color:var(--white);border-color:var(--organik-dark);}
-  .option.wrong{background:var(--b3);color:var(--white);border-color:var(--b3-dark);}
-  .option.disabled{pointer-events:none;opacity:.6;}
-  .option.disabled.correct, .option.disabled.wrong{opacity:1;}
-
-  .fact-box{
-    display:none;background:var(--white);border-radius:16px;padding:16px;margin-top:14px;
-    font-size:13px;line-height:1.6;border-left:4px solid var(--sun);
-  }
-  .fact-box.show{display:block;}
-  .fact-box b{color:var(--organik-dark);}
-
-  .next-btn{
-    display:none;width:100%;margin-top:14px;
-    font-family:'Baloo 2', sans-serif;font-weight:700;font-size:14px;
-    background:var(--anorganik);color:var(--white);border:none;border-radius:999px;
-    padding:13px;cursor:pointer;box-shadow:0 5px 0 var(--anorganik-dark);
-  }
-  .next-btn.show{display:block;}
-  .next-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--anorganik-dark);}
-
-  .disclaimer{
-    font-size:11px;color:#4A5A4E;text-align:center;opacity:.8;line-height:1.5;margin:0 0 18px;
-  }
-
-  .end-screen{
-    display:none;background:var(--white);border-radius:24px;padding:32px 24px;text-align:center;
-    box-shadow:0 8px 0 rgba(0,0,0,0.08);
-  }
-  .end-screen.show{display:block;}
-  .end-screen .medal{font-size:56px;margin-bottom:8px;}
-  .end-screen h2{font-family:'Baloo 2', sans-serif;font-weight:800;font-size:24px;color:var(--organik-dark);margin:0 0 6px;}
-  .end-screen p{font-size:14px;color:#4A5A4E;line-height:1.6;margin:0 0 22px;}
-  .end-screen button{
-    font-family:'Baloo 2', sans-serif;font-weight:700;font-size:14px;
-    background:var(--organik);color:var(--white);border:none;border-radius:999px;
-    padding:12px 28px;cursor:pointer;box-shadow:0 5px 0 var(--organik-dark);
-  }
-  .end-screen button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--organik-dark);}
-
-  .game-area.hidden{display:none;}
-  footer{text-align:center;font-size:11px;color:#2B4A32;opacity:.7;margin-top:20px;font-weight:700;}
+:root{color-scheme:light;--ink:#203b2a;--green:#245b3b;--muted:#667364;--paper:#fbfaf3;--line:#d6decf;--accent:#a4be8c;--gold:#efc373}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#eaf0e0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;}
+main{max-width:1000px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
+button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+a,button,summary{touch-action:manipulation}
+button{cursor:pointer} button:disabled{cursor:default} 
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #ecad45;outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:9px;color:#244b35;font-size:11px;font-weight:650;line-height:1.4}
+.brand img{width:31px;height:35px;object-fit:contain}
+.back{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;padding:10px 0}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.kicker{font-size:10px;letter-spacing:.13em;color:#64815a;font-weight:800;text-transform:uppercase;margin:0 0 4px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.04;margin:0 0 7px;font-weight:850;letter-spacing:-.055em}
+.intro p:last-child{font-size:13px;color:var(--muted);line-height:1.5;margin:0;max-width:60ch}
+.badge{display:inline-flex;border:1px solid #c9d7b8;align-self:center;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:750;white-space:nowrap;color:#456444;background:#f9faee}
+.quiz{background:var(--paper);border:1px solid #cbdac1;border-radius:23px;padding:16px;box-shadow:0 12px 38px #31512b10}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;align-items:center;margin:0 4px 11px}
+.stat{padding:5px 11px;min-width:0;border-right:1px solid #dce4d5;line-height:1.1}
+.stat:last-child{border:0}
+.stat small{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#61735e;font-weight:750}
+.stat strong{display:block;font-size:clamp(23px,4vw,31px);font-weight:850;margin-top:5px;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.stat .sub{font-size:10px;font-weight:650;color:#74816d;letter-spacing:0}
+.progress{height:7px;border-radius:8px;background:#e0e9d8;margin:0 4px 15px;overflow:hidden}
+.progress div{height:100%;background:#619549;border-radius:8px;transition:width .22s ease;width:0}
+.board{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:stretch;gap:14px}
+.scene{min-height:320px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #bad0ad;background:linear-gradient(145deg,#f1f5df,#c5d9ad);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:23px 14px 20px}
+.scene::before,.scene::after{content:"";position:absolute;border:1px solid #91b18255;border-radius:50%;width:290px;height:290px;left:50%;top:44%;transform:translate(-50%,-50%);pointer-events:none}
+.scene::after{width:236px;height:236px;border:1px dashed #8ba67988}
+.scene-tag{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#53724c;font-weight:800;z-index:1}
+.item-icon{display:flex;align-items:center;justify-content:center;background:#fdfbf0;width:clamp(110px,18vw,145px);height:clamp(110px,18vw,145px);border-radius:50%;border:3px solid #e4e8cf;font-size:clamp(64px,10vw,82px);line-height:1;box-shadow:0 15px 22px #44603624;margin:17px 0 12px;z-index:1}
+.item-name{font-size:clamp(19px,3vw,24px);line-height:1.16;text-align:center;letter-spacing:-.035em;margin:0 0 5px;font-weight:850;z-index:1}
+.item-caption{z-index:1;color:#5d7257;font-size:12px;text-align:center;margin:0}
+.spark{position:absolute;font-size:18px;color:#5b8652;z-index:0}
+.spark.a{top:13%;left:15%}.spark.b{bottom:12%;right:12%}.spark.c{top:20%;right:17%;font-size:11px}
+.questions{padding:7px 6px;min-width:0}
+.questions .label{font-size:10px;letter-spacing:.10em;font-weight:800;color:#62815d;text-transform:uppercase;margin:0 0 6px}
+.questions h2{font-size:clamp(19px,3vw,25px);font-weight:850;line-height:1.15;letter-spacing:-.04em;margin:0 0 12px}
+.options{display:grid;gap:8px}
+.option{min-height:51px;border-radius:12px;border:1px solid #d1dbce;background:#ffffff;text-align:left;display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;color:#27472f;font-size:14px;font-weight:680;transition:background .12s,border-color .12s,transform .12s}
+.option:not(:disabled):hover{background:#f2f6e9;border-color:#93ad83}
+.option:not(:disabled):active{transform:translateY(1px)}
+.letter{display:inline-grid;place-items:center;min-width:27px;height:27px;background:#edf1e5;border:1px solid #d7e1ce;border-radius:8px;font-size:12px;flex-shrink:0;color:#60755b;font-weight:800}
+.option-label{flex:1;line-height:1.35;overflow-wrap:anywhere}
+.mark{font-size:12px;font-weight:850;flex-shrink:0}
+.option.correct{background:#e1f1d9;border-color:#619452;color:#1d6130}
+.option.correct .letter{background:#377849;border-color:#377849;color:#fff}
+.option.wrong{background:#fce9e0;border-color:#c7785c;color:#8e3d2d}
+.option.wrong .letter{background:#b5523f;border-color:#b5523f;color:#fff}
+.option:disabled:not(.correct):not(.wrong){color:#667463;background:#f1f3ed}
+.feedback{padding:13px 14px;background:#eef3e7;border:1px solid #d5e2cf;border-radius:12px;margin-top:12px;line-height:1.5;overflow-wrap:anywhere}
+.feedback[data-kind="wrong"]{background:#fff3e6;border-color:#f0d6b8}
+.feedback-title{display:block;font-size:14px;font-weight:850;margin:0 0 4px;color:#29533a}
+.feedback[data-kind="wrong"] .feedback-title{color:#8c4e24}
+.feedback p{font-size:13px;line-height:1.55;margin:4px 0 0;color:#435c46}
+.feedback strong{color:#245b3b}
+.next,.restart{border:1px solid #194d32;border-radius:13px;background:#28643f;color:#fff;font-size:14px;font-weight:820;min-height:46px;padding:10px 16px;box-shadow:0 3px 0 #133f2a}
+.next{width:100%;margin-top:12px}
+.next:hover,.restart:hover{background:#34734c}
+.key-guide{font-size:11px;color:#74816c;margin:13px 0 0}
+kbd{font:inherit;border:1px solid #d1dac9;background:white;padding:1px 5px;border-radius:4px;color:#4c644c;font-weight:750}
+.result{text-align:center;border:1px solid #cbdac1;background:var(--paper);border-radius:23px;padding:25px;box-shadow:0 12px 38px #31512b10}
+.medal{display:grid;place-items:center;margin:0 auto 12px;font-size:54px;background:#e5efd6;width:104px;height:104px;border-radius:50%;border:2px solid #cbdab1}
+.result h2{font-size:clamp(25px,4vw,35px);margin:0 0 8px;line-height:1.1;letter-spacing:-.045em}
+.result p{font-size:14px;color:#536b51;line-height:1.5;margin:0 auto 16px;max-width:57ch}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:430px;margin:0 auto 20px}
+.result-stats div{background:#edf1e5;border:1px solid #d7e1ce;border-radius:13px;padding:10px 6px}
+.result-stats strong{font-size:22px;font-weight:850;letter-spacing:-.04em;display:block}
+.result-stats small{font-size:10px;color:#687c65;display:block;font-weight:750}
+.result-action{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center}
+.result-action a{display:inline-block;padding:13px 16px;min-height:46px;color:#245b3b;background:#e8efdf;border:1px solid #c9dac0;border-radius:13px;text-decoration:none;font-weight:740;font-size:13px;}
+.review{margin-top:18px;text-align:left;border-top:1px solid #d6decf;padding-top:13px}
+.review summary{font-size:13px;color:#245b3b;font-weight:800;cursor:pointer}
+.review ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.review li{display:flex;align-items:center;gap:8px;border:1px solid #e1e8d8;border-radius:10px;padding:8px;min-width:0}
+.review li .review-icon{font-size:21px;line-height:1;flex-shrink:0}
+.review li span:not(.review-icon){min-width:0;flex:1;overflow-wrap:anywhere;display:block;font-size:11px;color:#62755c}
+.review li strong{font-size:12px;color:#203b2a;display:block}
+.review li .review-status{font-size:11px;font-weight:850;color:#376e40;flex-shrink:0}
+.review li .review-status.wrong{color:#a55335}
+.note{font-size:11px;color:#647463;margin:13px 4px 0;line-height:1.5}
+footer{text-align:center;padding:17px 3px 6px;font-size:10px;font-weight:650;color:#73806f}
+@media(max-width:620px){
+main{padding:9px 10px 18px}.top{margin-bottom:13px}.brand img{width:26px;height:30px}.intro{margin-bottom:11px}.intro p:last-child{font-size:12px}.badge{display:none}
+.quiz{padding:10px;border-radius:16px}.hud{gap:3px;margin:0 1px 8px}.stat{padding:5px 7px}.stat small{font-size:9px}.stat strong{font-size:22px}.progress{margin:0 1px 10px}
+.board{grid-template-columns:1fr;gap:8px}.scene{min-height:0;display:grid;grid-template-columns:82px 1fr;text-align:left;justify-content:start;gap:1px 13px;padding:12px 15px;border-radius:12px}.scene::before,.scene::after{left:55px;top:50%;width:120px;height:120px}.scene::after{width:98px;height:98px}.spark{display:none}.item-icon{grid-column:1;grid-row:1/4;margin:0;width:80px;height:80px;font-size:46px;border-width:2px;box-shadow:0 7px 14px #44603624}.scene-tag{grid-column:2;font-size:9px;align-self:end}.item-name{grid-column:2;font-size:20px;text-align:left;align-self:center;margin:0}.item-caption{grid-column:2;font-size:11px;text-align:left;align-self:start}
+.questions{padding:5px 0}.questions .label{font-size:9px}.questions h2{font-size:19px;margin-bottom:10px}.options{gap:6px}.option{min-height:47px;font-size:13px;padding:7px 8px;gap:8px}.letter{min-width:24px;height:24px;font-size:11px}.mark{font-size:10px}.feedback{padding:10px 11px;margin-top:9px}.feedback p{font-size:12px}.next{margin-top:10px}.key-guide{display:none}.result{padding:18px 12px;border-radius:16px}.review ul{grid-template-columns:1fr}.note{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.progress div,.option{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <a href="index.html" class="back-link">&larr; Menu Utama</a>
-
-  <div class="masthead">
-    <img src="logo.png" alt="Logo DLH">
-    <span>Dinas Lingkungan Hidup<br>Kabupaten Mojokerto</span>
-  </div>
-
-  <h1>⏳ Berapa Lama Terurai?</h1>
-  <p class="lede">Tebak berapa lama sampah ini butuh waktu untuk terurai di alam. Siap-siap kaget!</p>
-  <p class="disclaimer">Angka pada kuis ini adalah perkiraan umum yang sering dikutip dalam materi edukasi lingkungan. Kondisi nyata dapat bervariasi tergantung lingkungan tempat sampah berada.</p>
-
-  <div class="game-area" id="gameArea">
-    <div class="hud">
-      <div class="hud-chip"><div class="num" id="scoreNum">0</div><div class="lbl">Skor</div></div>
-      <div class="hud-chip"><div class="num" id="roundNum">1/8</div><div class="lbl">Soal</div></div>
-    </div>
-
-    <div class="quiz-card">
-      <div class="item-display">
-        <span class="emoji" id="itemEmoji">🍌</span>
-        <span class="label" id="itemLabel">Kulit pisang</span>
-      </div>
-      <p class="question-text">Kira-kira berapa lama sampah ini terurai di alam?</p>
-      <div class="options" id="optionsBox"></div>
-      <div class="fact-box" id="factBox"></div>
-    </div>
-
-    <button class="next-btn" id="nextBtn">Lanjut &rarr;</button>
-  </div>
-
-  <div class="end-screen" id="endScreen">
-    <div class="medal" id="endMedal">🏆</div>
-    <h2 id="endTitle">Mantap!</h2>
-    <p id="endDesc">Kamu jago nebak waktu terurai sampah.</p>
-    <button id="restartBtn">Main Lagi</button>
-  </div>
-
-  <footer>DLH Kabupaten Mojokerto — Kuis Edukasi</footer>
+<main>
+<header class="top"><div class="brand"><img src="logo.png" alt="Lambang Kabupaten Mojokerto"><span>Dinas Lingkungan Hidup<br>Kabupaten Mojokerto</span></div><a class="back" href="ruang-main.html">← Ruang Main</a></header>
+<section class="intro" aria-labelledby="page-title">
+<div><p class="kicker">Game edukasi · Tantangan waktu</p><h1 id="page-title">Tebak Umur Sampah!</h1><p>Berapa lama sampah bertahan di alam? Tebak 8 benda, kumpulkan poin, dan pecahkan rekor beruntunmu.</p></div>
+<span class="badge">⏳ Misi Lingkungan</span>
+</section>
+<section class="quiz" id="gameArea" aria-label="Kuis waktu penguraian sampah">
+<div class="hud" aria-label="Skor dan progres">
+<div class="stat"><small>Skor</small><strong><span id="scoreNum">0</span> <span class="sub">poin</span></strong></div>
+<div class="stat"><small>Soal</small><strong id="roundNum">1/8</strong></div>
+<div class="stat"><small>Beruntun</small><strong><span id="streakNum">0</span> <span class="sub">benar</span></strong></div>
 </div>
-
+<div class="progress" id="progressTrack" role="progressbar" aria-label="Soal terselesaikan" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="progress"></div></div>
+<div class="board">
+<div class="scene"><span class="spark a" aria-hidden="true">✦</span><span class="spark b" aria-hidden="true">✿</span><span class="spark c" aria-hidden="true">✧</span>
+<span class="scene-tag">Benda misteri</span><span class="item-icon" id="itemEmoji" aria-hidden="true">🍌</span><p class="item-name" id="itemLabel">Kulit pisang</p><p class="item-caption">Sampah sehari-hari</p></div>
+<div class="questions">
+<p class="label">Pilih satu jawaban</p><h2 id="questionTitle" tabindex="-1">Berapa lama benda ini terurai?</h2>
+<div class="options" id="optionsBox" role="group" aria-labelledby="questionTitle"></div>
+<div class="feedback" id="factBox" role="status" aria-live="polite" hidden>
+<strong class="feedback-title" id="factTitle"></strong><p><strong id="factAnswer"></strong></p><p id="factText"></p></div>
+<button id="nextBtn" class="next" type="button" hidden>Lanjut →</button>
+<p class="key-guide"><kbd>1</kbd>–<kbd>4</kbd> pilih jawaban · <kbd>Enter</kbd> lanjut</p>
+</div>
+</div>
+</section>
+<section class="result" id="endScreen" hidden aria-labelledby="endTitle">
+<div class="medal" id="endMedal" aria-hidden="true">🏆</div><h2 id="endTitle" tabindex="-1">Mantap!</h2><p id="endDesc"></p>
+<div class="result-stats"><div><strong id="endScore">0/80</strong><small>SKOR</small></div><div><strong id="endCorrect">0/8</strong><small>BENAR</small></div><div><strong id="endStreak">0</strong><small>REKOR BERUNTUN</small></div></div>
+<div class="result-action"><button type="button" class="restart" id="restartBtn">↻ Main lagi</button><a href="ruang-main.html">Ruang Main →</a></div>
+<details class="review"><summary>Lihat kembali semua jawaban</summary><ul id="reviewList"></ul></details>
+</section>
+<p class="note">Angka di kuis ini adalah perkiraan umum yang sering dipakai dalam edukasi lingkungan, bukan waktu pasti. Penguraian dipengaruhi bahan, kelembapan, suhu, dan kondisi tempat sampah berada. Plastik dapat pecah menjadi mikroplastik alih-alih benar-benar hilang.</p>
+<footer>DLH Kabupaten Mojokerto · Edukasi lingkungan</footer>
+</main>
 <script>
-  const QUESTIONS = [
-    {
-      emoji:'🍌', label:'Kulit pisang',
-      options:['3 hari', '2–5 minggu', '1 tahun', '10 tahun'],
-      correct:1,
-      fact:'Kulit pisang termasuk sampah organik yang cepat terurai, sekitar <b>2–5 minggu</b> dalam kondisi normal. Bagus buat dijadikan kompos!'
-    },
-    {
-      emoji:'📰', label:'Kertas / koran',
-      options:['1 minggu', '2–5 bulan', '5 tahun', '50 tahun'],
-      correct:1,
-      fact:'Kertas butuh sekitar <b>2–5 bulan</b> untuk terurai. Makanya daur ulang kertas sangat membantu mengurangi penebangan pohon baru.'
-    },
-    {
-      emoji:'🚬', label:'Puntung rokok',
-      options:['1 bulan', '1 tahun', 'Sekitar 10 tahun', '500 tahun'],
-      correct:2,
-      fact:'Filter puntung rokok terbuat dari serat plastik (selulosa asetat), butuh sekitar <b>10 tahun</b> untuk terurai — dan selama itu bisa mencemari air.'
-    },
-    {
-      emoji:'👕', label:'Kaos katun',
-      options:['1 minggu', 'Beberapa bulan hingga 1 tahun', '50 tahun', '200 tahun'],
-      correct:1,
-      fact:'Kain katun alami terurai relatif cepat, sekitar <b>beberapa bulan sampai 1 tahun</b> — beda jauh dengan kain sintetis seperti poliester yang jauh lebih lama.'
-    },
-    {
-      emoji:'🥫', label:'Kaleng aluminium',
-      options:['5 tahun', 'Sekitar 80–100 tahun', '1000 tahun', 'Tidak pernah terurai'],
-      correct:1,
-      fact:'Kaleng aluminium butuh sekitar <b>80–100 tahun</b> untuk terurai — tapi aluminium termasuk bahan yang paling efektif didaur ulang berulang kali.'
-    },
-    {
-      emoji:'🛍️', label:'Kantong plastik',
-      options:['1 tahun', 'Sekitar 10–20 tahun', '450 tahun', '1 hari'],
-      correct:1,
-      fact:'Kantong plastik diperkirakan butuh <b>puluhan tahun</b> (sekitar 10–20 tahun ke atas) untuk terurai — dan itu pun jadi mikroplastik, bukan hilang sepenuhnya.'
-    },
-    {
-      emoji:'🍾', label:'Botol plastik (PET)',
-      options:['10 tahun', '50 tahun', 'Sekitar 450 tahun', '1000 tahun'],
-      correct:2,
-      fact:'Botol plastik PET diperkirakan butuh sekitar <b>450 tahun</b> untuk terurai sepenuhnya. Bawa botol minum sendiri jauh lebih ramah lingkungan!'
-    },
-    {
-      emoji:'🫙', label:'Botol kaca',
-      options:['10 tahun', '100 tahun', '1000 tahun', 'Jutaan tahun / praktis tidak terurai'],
-      correct:3,
-      fact:'Kaca butuh waktu yang sangat lama untuk terurai — dalam praktiknya dianggap <b>tidak terurai</b> di skala waktu manusia. Untungnya kaca 100% bisa didaur ulang berulang kali.'
-    }
-  ];
-
-  let order = [];
-  let current = 0;
-  let score = 0;
-  let answered = false;
-
-  const scoreNum = document.getElementById('scoreNum');
-  const roundNum = document.getElementById('roundNum');
-  const itemEmoji = document.getElementById('itemEmoji');
-  const itemLabel = document.getElementById('itemLabel');
-  const optionsBox = document.getElementById('optionsBox');
-  const factBox = document.getElementById('factBox');
-  const nextBtn = document.getElementById('nextBtn');
-  const gameArea = document.getElementById('gameArea');
-  const endScreen = document.getElementById('endScreen');
-  const endMedal = document.getElementById('endMedal');
-  const endTitle = document.getElementById('endTitle');
-  const endDesc = document.getElementById('endDesc');
-
-  function shuffle(arr){
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function startGame(){
-    order = shuffle(QUESTIONS.map((_, i) => i));
-    current = 0; score = 0;
-    scoreNum.textContent = '0';
-    gameArea.classList.remove('hidden');
-    endScreen.classList.remove('show');
-    renderQuestion();
-  }
-
-  function renderQuestion(){
-    answered = false;
-    const q = QUESTIONS[order[current]];
-    roundNum.textContent = (current + 1) + '/' + QUESTIONS.length;
-    itemEmoji.textContent = q.emoji;
-    itemLabel.textContent = q.label;
-    factBox.classList.remove('show');
-    factBox.innerHTML = '';
-    nextBtn.classList.remove('show');
-
-    optionsBox.innerHTML = '';
-    q.options.forEach((opt, idx) => {
-      const btn = document.createElement('div');
-      btn.className = 'option';
-      btn.textContent = opt;
-      btn.addEventListener('click', () => selectOption(idx, btn, q));
-      optionsBox.appendChild(btn);
-    });
-  }
-
-  function selectOption(idx, el, q){
-    if (answered) return;
-    answered = true;
-    const allOptions = optionsBox.querySelectorAll('.option');
-    allOptions.forEach(o => o.classList.add('disabled'));
-
-    if (idx === q.correct) {
-      el.classList.add('correct');
-      score += 10;
-    } else {
-      el.classList.add('wrong');
-      allOptions[q.correct].classList.add('correct');
-    }
-    scoreNum.textContent = score;
-
-    factBox.innerHTML = '💡 ' + q.fact;
-    factBox.classList.add('show');
-    nextBtn.classList.add('show');
-  }
-
-  nextBtn.addEventListener('click', () => {
-    current += 1;
-    if (current >= QUESTIONS.length) {
-      showEnd();
-    } else {
-      renderQuestion();
-    }
-  });
-
-  function showEnd(){
-    gameArea.classList.add('hidden');
-    endScreen.classList.add('show');
-    const max = QUESTIONS.length * 10;
-    if (score === max) {
-      endMedal.textContent = '🏆';
-      endTitle.textContent = 'Sempurna!';
-      endDesc.textContent = 'Semua jawaban benar! Kamu paham banget soal waktu terurai sampah.';
-    } else if (score >= max * 0.6) {
-      endMedal.textContent = '🌟';
-      endTitle.textContent = 'Keren!';
-      endDesc.textContent = 'Skor kamu ' + score + ' dari ' + max + '. Lumayan jago nih!';
-    } else {
-      endMedal.textContent = '🌱';
-      endTitle.textContent = 'Ayo Coba Lagi!';
-      endDesc.textContent = 'Skor kamu ' + score + ' dari ' + max + '. Ternyata banyak yang mengejutkan, ya?';
-    }
-  }
-
-  document.getElementById('restartBtn').addEventListener('click', startGame);
-
-  startGame();
+'use strict';
+const QUESTIONS = [
+{emoji:'🍌',label:'Kulit pisang',options:['3 hari','2–5 minggu','1 tahun','10 tahun'],correct:1,fact:'Kulit pisang termasuk sampah organik. Pisahkan dari sampah lain agar dapat diolah sebagai kompos.'},
+{emoji:'📰',label:'Kertas / koran',options:['1 minggu','2–5 bulan','5 tahun','50 tahun'],correct:1,fact:'Gunakan kembali kertas yang masih layak, lalu pilah untuk didaur ulang.'},
+{emoji:'🚬',label:'Puntung rokok',options:['1 bulan','1 tahun','Sekitar 10 tahun','500 tahun'],correct:2,fact:'Filter puntung rokok mengandung serat plastik dan dapat mencemari air. Buang di tempat yang sesuai.'},
+{emoji:'👕',label:'Kaos katun',options:['1 minggu','Beberapa bulan hingga 1 tahun','50 tahun','200 tahun'],correct:1,fact:'Kain katun alami relatif lebih mudah terurai daripada kain sintetis. Gunakan kembali pakaian yang masih layak.'},
+{emoji:'🥫',label:'Kaleng aluminium',options:['5 tahun','Sekitar 80–100 tahun','1.000 tahun','Praktis tidak terurai'],correct:1,fact:'Aluminium bisa didaur ulang. Pisahkan kaleng yang bersih dari sampah lain.'},
+{emoji:'🛍️',label:'Kantong plastik',options:['1 tahun','Sekitar 10–20 tahun','450 tahun','1 hari'],correct:1,fact:'Kantong plastik dapat pecah menjadi mikroplastik. Kurangi pemakaian dengan membawa tas pakai ulang.'},
+{emoji:'🍾',label:'Botol plastik (PET)',options:['10 tahun','50 tahun','Sekitar 450 tahun','1.000 tahun'],correct:2,fact:'Botol plastik dapat bertahan sangat lama dan pecah menjadi mikroplastik. Bawa botol minum pakai ulang.'},
+{emoji:'🫙',label:'Botol kaca',options:['10 tahun','100 tahun','1.000 tahun','Jutaan tahun / praktis tidak terurai'],correct:3,fact:'Kaca sangat awet; pada skala waktu manusia praktis tidak terurai. Gunakan kembali dan daur ulang jika tersedia.'}
+];
+const el=id=>document.getElementById(id);
+let order=[], current=0, score=0, streak=0, best=0, answered=false, finished=false, choices=[], buttons=[], history=[];
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function updateHud(){
+el('scoreNum').textContent=String(score);
+el('roundNum').textContent=(Math.min(current+1,QUESTIONS.length))+'/'+QUESTIONS.length;
+el('streakNum').textContent=String(streak);
+el('progressTrack').setAttribute('aria-valuenow',String(history.length));
+el('progress').style.width=(100*history.length/QUESTIONS.length)+'%';
+}
+function startGame(focus=false){
+order=shuffle(QUESTIONS.map((_,i)=>i));current=0;score=0;streak=0;best=0;history=[];answered=false;finished=false;
+el('endScreen').hidden=true;el('gameArea').hidden=false;
+renderQuestion(focus);
+}
+function renderQuestion(focus=false){
+const q=QUESTIONS[order[current]];answered=false;
+el('itemEmoji').textContent=q.emoji;el('itemLabel').textContent=q.label;
+el('questionTitle').textContent='Berapa lama '+q.label.toLocaleLowerCase('id-ID')+' terurai?';
+el('factBox').hidden=true;el('factTitle').textContent='';el('factAnswer').textContent='';el('factText').textContent='';
+el('nextBtn').hidden=true;el('nextBtn').textContent=current===QUESTIONS.length-1?'Lihat hasil →':'Lanjut →';
+const box=el('optionsBox');box.replaceChildren();
+choices=shuffle(q.options.map((label,index)=>({label,correct:index===q.correct})));
+buttons=choices.map((choice,index)=>{
+const button=document.createElement('button');button.className='option';button.type='button';
+const letter=document.createElement('span');letter.className='letter';letter.textContent=String.fromCharCode(65+index);letter.setAttribute('aria-hidden','true');
+const label=document.createElement('span');label.className='option-label';label.textContent=choice.label;
+const mark=document.createElement('span');mark.className='mark';mark.setAttribute('aria-hidden','true');
+button.append(letter,label,mark);button.setAttribute('aria-label','Pilihan '+letter.textContent+': '+choice.label);
+button.addEventListener('click',()=>selectOption(index));box.append(button);
+return {button,mark,letter:letter.textContent};});
+updateHud();if(focus)el('questionTitle').focus({preventScroll:true});
+}
+function selectOption(index){
+if(answered||finished||!Number.isInteger(index)||index<0||index>=choices.length)return;
+answered=true;const q=QUESTIONS[order[current]];const correct=choices[index].correct;
+if(correct){score+=10;streak++;best=Math.max(best,streak);}else{streak=0;}
+history.push({question:q,correct});
+buttons.forEach(({button,mark,letter},i)=>{
+button.disabled=true;
+if(choices[i].correct){button.classList.add('correct');mark.textContent='✓ Benar';button.setAttribute('aria-label','Pilihan '+letter+': '+choices[i].label+', jawaban benar');}
+else if(i===index){button.classList.add('wrong');mark.textContent='✕';button.setAttribute('aria-label','Pilihan '+letter+': '+choices[i].label+', jawabanmu kurang tepat');}
+});
+el('factBox').dataset.kind=correct?'correct':'wrong';
+el('factTitle').textContent=correct?'✓ Tepat! +10 poin':'Belum tepat, tapi jadi tahu!';
+el('factAnswer').textContent='Perkiraan: '+q.options[q.correct];
+el('factText').textContent=q.fact;el('factBox').hidden=false;el('nextBtn').hidden=false;
+updateHud();el('nextBtn').focus({preventScroll:true});
+}
+function advance(){
+if(!answered||finished)return;
+current++;
+if(current===QUESTIONS.length)showEnd();else renderQuestion(true);
+}
+function showEnd(){
+finished=true;el('gameArea').hidden=true;el('endScreen').hidden=false;el('endScore').textContent=score+'/'+QUESTIONS.length*10;el('endCorrect').textContent=score/10+'/'+QUESTIONS.length;el('endStreak').textContent=String(best);
+if(score===QUESTIONS.length*10){el('endMedal').textContent='🏆';el('endTitle').textContent='Sempurna!';el('endDesc').textContent='Semua tebakanmu tepat. Yuk, gunakan pengetahuan ini saat memilih dan memilah sampah!';}
+else if(score>=QUESTIONS.length*6){el('endMedal').textContent='🌟';el('endTitle').textContent='Keren!';el('endDesc').textContent='Banyak jawabanmu tepat. Sampah bisa tinggal di alam jauh lebih lama dari yang kita duga.';}
+else{el('endMedal').textContent='🌱';el('endTitle').textContent='Terus belajar!';el('endDesc').textContent='Sekarang kamu tahu lebih banyak tentang umur sampah. Coba main lagi untuk memperbaiki skor!';}
+const review=el('reviewList');review.replaceChildren();
+history.forEach(({question:q,correct})=>{
+const li=document.createElement('li');const icon=document.createElement('span');icon.className='review-icon';icon.textContent=q.emoji;icon.setAttribute('aria-hidden','true');
+const info=document.createElement('span');const label=document.createElement('strong');label.textContent=q.label;const time=document.createTextNode(q.options[q.correct]);info.append(label,time);
+const status=document.createElement('small');status.className='review-status'+(correct?'':' wrong');status.textContent=correct?'✓ Tepat':'✕ Belum tepat';li.append(icon,info,status);review.append(li);
+});
+el('endTitle').focus({preventScroll:true});}
+el('nextBtn').addEventListener('click',advance);
+el('restartBtn').addEventListener('click',()=>startGame(true));
+document.addEventListener('keydown',event=>{
+if(event.defaultPrevented||event.repeat||event.altKey||event.ctrlKey||event.metaKey||finished)return;
+if(/^[1-4]$/.test(event.key)&&!answered){event.preventDefault();selectOption(Number(event.key)-1);}
+else if(event.key==='Enter'&&answered&&event.target!==el('nextBtn')&&!['BUTTON','A','INPUT','TEXTAREA','SELECT','SUMMARY'].includes(event.target?.tagName)){event.preventDefault();advance();}
+});
+startGame();
 </script>
 </body>
 </html>

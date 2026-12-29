@@ -1,213 +1,212 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Berapa Pohon yang Kamu Selamatkan? — DLH Kabupaten Mojokerto</title>
-<link rel="icon" type="image/png" href="logo.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf0e0">
+<title>Kebun Kebiasaan Hijau | Kalkulator Edukasi DLH Kabupaten Mojokerto</title>
+<link rel="icon" type="image/png" href="logo.png">
 <style>
-  :root{
-    --sky:#BFE6EE; --sky-deep:#7FC8D9;
-    --organik:#5FAE52; --organik-dark:#3E7C36;
-    --anorganik:#3C8FC2; --anorganik-dark:#2A6690;
-    --sun:#FFC93C; --ink:#2B3A2E; --white:#FFFFFF; --cloud:#F6FBFC;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;overflow-x:hidden;}
-  body{
-    font-family:'Nunito', sans-serif; color:var(--ink);
-    background:linear-gradient(180deg, var(--sky) 0%, var(--sky-deep) 100%);
-    min-height:100vh;
-  }
-  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 24px;}
-  .back-link{
-    display:inline-flex;align-items:center;gap:6px;
-    font-family:'Nunito', sans-serif;font-weight:700;font-size:12px;
-    color:var(--organik-dark);text-decoration:none;margin-bottom:12px;
-  }
-  .masthead{
-    display:flex;align-items:center;gap:10px;
-    background:rgba(255,255,255,0.55);border-radius:999px;padding:8px 16px 8px 8px;
-    margin-bottom:16px;width:fit-content;
-  }
-  .masthead img{width:28px;height:28px;object-fit:contain;border-radius:50%;background:var(--white);padding:2px;}
-  .masthead span{font-size:11.5px;font-weight:700;color:var(--organik-dark);letter-spacing:.02em;}
-  h1{
-    font-family:'Baloo 2', sans-serif;font-weight:800;font-size:clamp(24px,6.5vw,34px);
-    line-height:1.05;margin:0 0 6px;color:var(--organik-dark);
-    text-shadow:2px 2px 0 rgba(255,255,255,.6);
-  }
-  .lede{font-size:14.5px;color:#2B4A32;line-height:1.5;margin:0 0 8px;max-width:46ch;}
-  .disclaimer{font-size:11px;color:#4A5A4E;opacity:.8;line-height:1.5;margin:0 0 18px;}
-
-  .board{
-    background:var(--cloud);border-radius:24px;padding:18px;
-    box-shadow:0 8px 0 rgba(0,0,0,0.08);margin-bottom:18px;
-  }
-  .board-title{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#7A8A7D;margin:0 0 12px;}
-
-  .habit{
-    display:flex;align-items:center;gap:12px;
-    background:var(--white);border-radius:16px;
-    padding:12px 14px;margin-bottom:10px;
-    cursor:pointer;border:2px solid transparent;
-    transition:border-color .12s ease, transform .1s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .habit:last-child{margin-bottom:0;}
-  .habit:active{transform:scale(0.99);}
-  .habit.checked{border-color:var(--organik);background:#EFF7ED;}
-  .habit .emoji{font-size:24px;flex-shrink:0;}
-  .habit .text{flex:1;}
-  .habit .text .h-title{display:block;font-weight:700;font-size:13.5px;color:var(--ink);}
-  .habit .text .h-sub{display:block;font-size:11px;color:#7A8A7D;margin-top:1px;}
-  .habit .check{
-    width:22px;height:22px;border-radius:6px;border:2px solid #C6D6C9;
-    flex-shrink:0;display:flex;align-items:center;justify-content:center;
-    font-size:13px;color:var(--white);
-  }
-  .habit.checked .check{background:var(--organik);border-color:var(--organik);}
-
-  .calc-btn{
-    display:block;width:100%;margin-top:4px;
-    font-family:'Baloo 2', sans-serif;font-weight:700;font-size:15px;
-    background:var(--organik);color:var(--white);border:none;border-radius:999px;
-    padding:14px;cursor:pointer;box-shadow:0 5px 0 var(--organik-dark);
-  }
-  .calc-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--organik-dark);}
-
-  .result{
-    display:none;background:var(--white);border-radius:24px;padding:30px 24px;text-align:center;
-    box-shadow:0 8px 0 rgba(0,0,0,0.08);margin-bottom:18px;
-  }
-  .result.show{display:block;}
-  .result .big-emoji{font-size:52px;margin-bottom:6px;}
-  .result .big-num{font-family:'Baloo 2', sans-serif;font-weight:800;font-size:44px;color:var(--organik-dark);line-height:1;}
-  .result .big-lbl{font-size:13px;font-weight:700;color:#5B6A5E;text-transform:uppercase;letter-spacing:.04em;margin-top:4px;}
-  .result p{font-size:13.5px;color:#4A5A4E;line-height:1.6;margin:16px 0 0;}
-  .result button{
-    margin-top:18px;font-family:'Baloo 2', sans-serif;font-weight:700;font-size:13px;
-    background:var(--anorganik);color:var(--white);border:none;border-radius:999px;
-    padding:11px 24px;cursor:pointer;box-shadow:0 5px 0 var(--anorganik-dark);
-  }
-  .result button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--anorganik-dark);}
-
-  footer{text-align:center;font-size:11px;color:#2B4A32;opacity:.7;margin-top:20px;font-weight:700;}
+:root{color-scheme:light;--ink:#203b2a;--green:#245b3b;--muted:#667364;--paper:#fbfaf3;--line:#d6decf;--accent:#619549}
+*{box-sizing:border-box}
+body{margin:0;background:#eaf0e0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,a,input{font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ecad45;outline-offset:3px}
+main{max-width:1000px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:9px;color:#244b35;font-size:11px;font-weight:650;line-height:1.4}
+.brand img{width:31px;height:35px;object-fit:contain}
+.back{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;padding:10px 0}
+.intro{margin-bottom:16px;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.kicker{font-size:10px;letter-spacing:.13em;color:#64815a;font-weight:800;text-transform:uppercase;margin:0 0 4px}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.02;margin:0 0 6px;font-weight:850;letter-spacing:-.055em}
+.intro p:last-child{font-size:13px;color:var(--muted);line-height:1.5;margin:0;max-width:62ch}
+.badge{display:inline-flex;border:1px solid #c9d7b8;align-self:center;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:750;white-space:nowrap;color:#456444;background:#f9faee}
+.game{background:var(--paper);border:1px solid #cbdac1;border-radius:23px;padding:16px;box-shadow:0 12px 38px #31512b10}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start;gap:18px}
+.section-kicker{font-size:10px;color:#64815a;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 4px}
+h2{font-size:20px;margin:0 0 4px;letter-spacing:-.04em}
+.small{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.habits{display:grid;gap:7px}
+.habit{display:grid;grid-template-columns:37px minmax(0,1fr) auto 22px;gap:8px;align-items:center;padding:9px 9px;border:1px solid #d6decf;border-radius:13px;background:#fff;cursor:pointer;min-height:60px;transition:border-color .15s,background .15s}
+.habit:has(input:checked){background:#edf5e8;border-color:#7da96c}
+.habit:focus-within{outline:2px solid #ecad45;outline-offset:1px}
+.habit .emoji{width:36px;height:36px;display:grid;place-items:center;font-size:22px;background:#eef3e5;border-radius:10px}
+.habit .name{display:block;font-size:12.5px;font-weight:750;line-height:1.35}
+.habit .desc{display:block;font-size:10.5px;color:#687866;line-height:1.35;margin-top:2px}
+.habit .points{font-size:10px;color:#567b4d;font-weight:800;white-space:nowrap}
+.habit input{width:20px;height:20px;accent-color:#38764a;margin:0;cursor:pointer}
+.garden{background:#edf3e4;border:1px solid #ccdcbf;border-radius:17px;padding:13px;position:sticky;top:12px}
+.garden-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.garden h2{font-size:18px}
+.level{background:#fdfbf1;border:1px solid #cbdac1;color:#446c44;font-weight:750;font-size:10px;padding:6px 9px;border-radius:20px}
+.scene{margin:10px 0 9px;position:relative;border:1px solid #8cb289;border-radius:14px;overflow:hidden;background:#d5e9ce}
+.scene svg{display:block;width:100%;height:auto}
+.plot .ghost{opacity:.24;transition:opacity .25s}
+.plot .plant{transform-origin:center bottom;transform-box:fill-box;opacity:0;transform:scale(.4);transition:transform .32s ease,opacity .2s}
+.plot.grown .plant{opacity:1;transform:scale(1)}
+.plot.partial .plant{opacity:.95;transform:scale(.63)}
+.plot.grown .ghost,.plot.partial .ghost{opacity:0}
+.legend{text-align:center;color:#52704c;font-weight:650;font-size:10px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.stat{border-radius:11px;padding:10px;background:#fdfcf7;border:1px solid #dbe4d1}
+.stat small{display:block;font-size:9px;letter-spacing:.06em;color:#74826d;font-weight:750;text-transform:uppercase}
+.stat strong{font-size:clamp(24px,4vw,35px);font-weight:850;display:block;line-height:1.15;margin:2px 0;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stat strong span{font-size:11px;font-weight:600;color:#788775;letter-spacing:0}
+.progress{height:7px;background:#d5e2cd;border-radius:20px;overflow:hidden;margin:12px 0 5px}
+.progress div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .25s}
+.progress-caption{font-size:10px;display:flex;justify-content:space-between;gap:5px;color:#62765c;font-weight:650}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.primary,.secondary{font-size:12px;font-weight:780;border-radius:10px;padding:11px 13px;min-height:42px;border:1px solid transparent;touch-action:manipulation}
+.primary{background:var(--green);color:#fff;box-shadow:0 3px 0 #173e2a;flex:1}
+.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #173e2a}
+.secondary{color:#416342;background:#f7f9ef;border-color:#cfdbc6}
+.secondary:disabled{opacity:.5;cursor:default}
+.result{margin-top:12px;background:#fbfaf3;border:1px solid #bdd4ad;border-radius:13px;padding:12px;outline:none}
+.result[hidden]{display:none}
+.result h3{font-size:15px;font-weight:800;margin:0 0 5px}
+.result p{font-size:12px;color:#50644e;line-height:1.5;margin:4px 0 0}
+.result .mini{color:#687866;font-size:11px}
+.notice{border-left:3px solid #e2b96b;background:#fbf3dc;color:#675a3b;padding:9px 11px;font-size:11.5px;line-height:1.45;margin-top:12px;border-radius:0 10px 10px 0}
+details{margin-top:14px;padding:11px 3px 0;line-height:1.6;border-top:1px solid #ccd9c4;font-size:12px;color:var(--muted)}
+summary{font-size:13px;font-weight:800;cursor:pointer;color:var(--green)}
+details p{margin:7px 0}
+footer{text-align:center;padding:18px 4px 6px;font-size:10px;font-weight:650;color:#73806f}
+@media(max-width:720px){main{padding:9px 10px 18px}.top{margin-bottom:13px}.brand img{width:26px;height:30px}.intro{margin-bottom:10px}.intro p:last-child{font-size:12px}.badge{display:none}.game{padding:10px;border-radius:15px}.layout{grid-template-columns:1fr;gap:13px}.garden{position:static;padding:10px;grid-row:1}.garden h2{font-size:16px}.scene{margin:7px 0 5px}.scene svg{max-height:170px}.stats{gap:6px}.stat{padding:8px}.stat strong{font-size:25px}.progress{margin-top:8px}.habits{gap:5px}.habit{min-height:54px;padding:7px 8px}.actions{margin-top:9px}.notice{font-size:11px}.garden .actions{display:none}.mobile-actions{display:flex!important}}
+.mobile-actions{display:none}
+@media(max-width:370px){.habit{grid-template-columns:30px minmax(0,1fr) auto 20px;gap:5px}.habit .emoji{width:28px;height:32px;font-size:18px}.habit .name{font-size:12px}.habit .desc{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <a href="index.html" class="back-link">&larr; Menu Utama</a>
-
-  <div class="masthead">
-    <img src="logo.png" alt="Logo DLH">
-    <span>Dinas Lingkungan Hidup<br>Kabupaten Mojokerto</span>
-  </div>
-
-  <h1>🌳 Berapa Pohon yang Kamu Selamatkan?</h1>
-  <p class="lede">Centang kebiasaan yang sudah kamu lakukan, lalu lihat estimasi kontribusinya buat lingkungan dalam setahun.</p>
-  <p class="disclaimer">Hasil di bawah adalah estimasi ilustratif untuk edukasi, bukan perhitungan ilmiah presisi.</p>
-
-  <div class="board" id="board">
-    <p class="board-title">Kebiasaan sehari-hari</p>
-    <div id="habitsList"></div>
-  </div>
-
-  <button class="calc-btn" id="calcBtn">Hitung Kontribusiku</button>
-
-  <div class="result" id="result">
-    <div class="big-emoji" id="resultEmoji">🌱</div>
-    <div class="big-num" id="resultNum">0</div>
-    <div class="big-lbl">Pohon per Tahun</div>
-    <p id="resultDesc">Mulai dari kebiasaan kecil, yuk!</p>
-    <button id="resetBtn">Hitung Ulang</button>
-  </div>
-
-  <footer>DLH Kabupaten Mojokerto — Kalkulator Edukasi</footer>
+<main>
+<header class="top">
+<div class="brand"><img src="logo.png" alt="Lambang Kabupaten Mojokerto"><span>Dinas Lingkungan Hidup<br>Kabupaten Mojokerto</span></div>
+<a class="back" href="ruang-main.html">← Ruang Main</a>
+</header>
+<section class="intro">
+<div><p class="kicker">Game edukasi · Kebiasaan Hijau</p><h1>Kebun Kebiasaan Hijau</h1><p>Centang kebiasaan ramah lingkungan yang kamu lakukan. Setiap pilihan membuat kebun virtualmu semakin hijau!</p></div>
+<span class="badge">🌱 Kalkulator edukasi</span>
+</section>
+<section class="game" aria-label="Kalkulator kebiasaan ramah lingkungan">
+<div class="layout">
+<section class="choices" aria-labelledby="choices-title">
+<p class="section-kicker">01 · Pilih kebiasaanmu</p>
+<h2 id="choices-title">Apa yang sudah kamu lakukan?</h2>
+<p class="small">Pilih semua yang sesuai dengan kebiasaan sehari-harimu.</p>
+<div class="habits" id="habits"></div>
+<div class="actions mobile-actions"><button type="button" class="primary" id="calcMobile">Lihat hasil kebunku →</button><button type="button" class="secondary" id="resetMobile">Ulangi</button></div>
+</section>
+<section class="garden" aria-labelledby="garden-title">
+<div class="garden-top"><div><p class="section-kicker">02 · Kebun virtual</p><h2 id="garden-title">Kebunmu</h2></div><span class="level" id="level">Mulai dari benih</span></div>
+<div class="scene">
+<svg viewBox="0 0 400 172" role="img" aria-label="Ilustrasi empat petak pohon virtual yang tumbuh berdasarkan poin kebiasaan">
+<defs>
+<g id="tree"><path d="M-5 0V-42h10V0Z" fill="#856242"/><path d="M0-16 -20-36M0-25 16-45" fill="none" stroke="#856242" stroke-width="4" stroke-linecap="round"/><circle cx="-14" cy="-44" r="17" fill="#4d824b"/><circle cx="12" cy="-46" r="19" fill="#61954f"/><circle cy="-62" r="21" fill="#75a75c"/><circle cx="-7" cy="-69" r="9" fill="#8dbb72"/></g>
+<g id="seed"><path d="M0 0v-10m0 2q-11-11-13-3Q-11-3 0-3m0 0q10-11 14-4Q11 0 0 1" stroke="#5c854d" fill="#88ae6a" stroke-width="1.6" stroke-linecap="round"/></g>
+</defs>
+<rect width="400" height="172" fill="#c9e3d0"/>
+<circle cx="340" cy="32" r="22" fill="#f8dc91"/>
+<path d="M0 99Q76 42 150 96T300 78T400 85V172H0Z" fill="#9ebd89"/>
+<path d="M0 119Q103 91 204 118T400 111V172H0Z" fill="#b0c98d"/>
+<path d="M0 145Q110 131 205 147T400 140V172H0Z" fill="#93b77d"/>
+<g id="plot0" class="plot" transform="translate(56 138)"><ellipse rx="31" ry="11" fill="#b6a278"/><g class="ghost"><use href="#tree"/></g><g class="plant"><use href="#tree"/></g><g class="seed"><use href="#seed"/></g></g>
+<g id="plot1" class="plot" transform="translate(151 129)"><ellipse rx="31" ry="11" fill="#b6a278"/><g class="ghost"><use href="#tree"/></g><g class="plant"><use href="#tree"/></g><g class="seed"><use href="#seed"/></g></g>
+<g id="plot2" class="plot" transform="translate(247 140)"><ellipse rx="31" ry="11" fill="#b6a278"/><g class="ghost"><use href="#tree"/></g><g class="plant"><use href="#tree"/></g><g class="seed"><use href="#seed"/></g></g>
+<g id="plot3" class="plot" transform="translate(344 130)"><ellipse rx="31" ry="11" fill="#b6a278"/><g class="ghost"><use href="#tree"/></g><g class="plant"><use href="#tree"/></g><g class="seed"><use href="#seed"/></g></g>
+<g fill="#e4dc8b"><circle cx="104" cy="149" r="2.5"/><circle cx="118" cy="145" r="2.5"/><circle cx="290" cy="149" r="2.5"/><circle cx="307" cy="153" r="2.5"/><circle cx="382" cy="144" r="2.5"/></g>
+</svg>
 </div>
-
+<p class="legend">1 pohon virtual = 5 poin permainan</p>
+<div class="stats">
+<div class="stat"><small>Kebiasaan dipilih</small><strong id="habitCount">0<span>/8</span></strong></div>
+<div class="stat"><small>Poin hijau</small><strong id="pointCount">0<span>/20</span></strong></div>
+</div>
+<div class="progress" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Poin hijau"><div id="progress"></div></div><div class="progress-caption"><span>Benih</span><span>Kebun penuh</span></div>
+<div class="actions"><button type="button" class="primary" id="calcBtn">Lihat hasil kebunku →</button><button type="button" class="secondary" id="resetBtn">Ulangi</button></div>
+<div class="result" id="result" tabindex="-1" hidden>
+<h3 id="resultTitle"></h3>
+<p id="resultDesc"></p>
+<p class="mini" id="nextHabit"></p>
+</div>
+<p class="notice"><strong>Simulasi, bukan perhitungan dampak nyata.</strong> Poin dan pohon virtual adalah ilustrasi edukasi; bukan jumlah pohon yang sungguh diselamatkan, estimasi tahunan, atau pengukuran emisi.</p>
+</section>
+</div>
+<details>
+<summary>Bagaimana poin ini dihitung?</summary>
+<p>Setiap kebiasaan berbobot 2 atau 3 poin sebagai aturan permainan, bukan hasil studi ilmiah. Jumlahkan poin pilihanmu; bagi 5 untuk memperoleh jumlah pohon virtual. Maksimal 20 poin = 4 pohon virtual. Kebiasaan nyata memiliki manfaat berbeda menurut frekuensi, kondisi, jenis bahan, dan cara pelaksanaannya.</p>
+<p>Mulailah dari tindakan yang bisa kamu lakukan. Pisahkan limbah B3 dan serahkan ke pengelola yang sesuai, hindari penanganan sendiri bila berbahaya.</p>
+</details>
+</section>
+<footer>DLH Kabupaten Mojokerto · Edukasi lingkungan</footer>
+</main>
 <script>
-  const HABITS = [
-    {emoji:'🥤', title:'Bawa botol minum sendiri', sub:'Mengurangi sampah botol plastik sekali pakai', poin:2},
-    {emoji:'🛍️', title:'Bawa tas belanja sendiri', sub:'Mengurangi kantong plastik sekali pakai', poin:2},
-    {emoji:'🖨️', title:'Kurangi cetak/print kertas', sub:'Hemat kertas dari pohon yang ditebang', poin:3},
-    {emoji:'♻️', title:'Pisahkan sampah untuk didaur ulang', sub:'Organik, anorganik, dan B3 dipisah', poin:2},
-    {emoji:'🚲', title:'Jalan kaki/sepeda/transportasi umum', sub:'Mengurangi emisi kendaraan pribadi', poin:3},
-    {emoji:'💡', title:'Matikan listrik saat tidak dipakai', sub:'Hemat energi dari sumber tak terbarukan', poin:2},
-    {emoji:'🍂', title:'Kompos sampah organik di rumah', sub:'Sampah dapur jadi pupuk, bukan ke TPA', poin:3},
-    {emoji:'🌱', title:'Menanam pohon/tanaman di rumah', sub:'Menambah ruang hijau sendiri', poin:3},
-  ];
-
-  const habitsList = document.getElementById('habitsList');
-  const calcBtn = document.getElementById('calcBtn');
-  const board = document.getElementById('board');
-  const result = document.getElementById('result');
-  const resultNum = document.getElementById('resultNum');
-  const resultDesc = document.getElementById('resultDesc');
-  const resultEmoji = document.getElementById('resultEmoji');
-
-  let selected = new Set();
-
-  function render(){
-    habitsList.innerHTML = '';
-    HABITS.forEach((h, idx) => {
-      const div = document.createElement('div');
-      div.className = 'habit' + (selected.has(idx) ? ' checked' : '');
-      div.innerHTML = `
-        <span class="emoji">${h.emoji}</span>
-        <span class="text">
-          <span class="h-title">${h.title}</span>
-          <span class="h-sub">${h.sub}</span>
-        </span>
-        <span class="check">${selected.has(idx) ? '✓' : ''}</span>
-      `;
-      div.addEventListener('click', () => {
-        if (selected.has(idx)) selected.delete(idx);
-        else selected.add(idx);
-        render();
-      });
-      habitsList.appendChild(div);
-    });
-  }
-
-  calcBtn.addEventListener('click', () => {
-    let totalPoin = 0;
-    selected.forEach(idx => totalPoin += HABITS[idx].poin);
-    const trees = Math.round((totalPoin / 5) * 10) / 10;
-
-    board.style.display = 'none';
-    calcBtn.style.display = 'none';
-    result.classList.add('show');
-    resultNum.textContent = trees;
-
-    if (trees === 0) {
-      resultEmoji.textContent = '🌰';
-      resultDesc.textContent = 'Belum ada kebiasaan yang dicentang. Coba mulai dari satu kebiasaan kecil dulu, yuk!';
-    } else if (trees < 2) {
-      resultEmoji.textContent = '🌱';
-      resultDesc.textContent = 'Awal yang bagus! Tambah beberapa kebiasaan lagi buat kontribusi yang lebih besar.';
-    } else if (trees < 4) {
-      resultEmoji.textContent = '🌿';
-      resultDesc.textContent = 'Mantap, kebiasaanmu sudah cukup ramah lingkungan!';
-    } else {
-      resultEmoji.textContent = '🌳';
-      resultDesc.textContent = 'Keren banget! Kebiasaanmu sehari-hari punya kontribusi besar buat lingkungan.';
-    }
-  });
-
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    selected = new Set();
-    render();
-    board.style.display = 'block';
-    calcBtn.style.display = 'block';
-    result.classList.remove('show');
-  });
-
-  render();
+'use strict';
+const HABITS=[
+{emoji:'🥤',title:'Bawa botol minum sendiri',sub:'Kurangi botol plastik sekali pakai',poin:2},
+{emoji:'🛍️',title:'Bawa tas belanja sendiri',sub:'Kurangi kantong plastik sekali pakai',poin:2},
+{emoji:'🖨️',title:'Kurangi cetak kertas',sub:'Gunakan dokumen digital atau cetak dua sisi',poin:3},
+{emoji:'♻️',title:'Pilah sampah sejak awal',sub:'Pisahkan organik, anorganik, dan limbah B3',poin:2},
+{emoji:'🚲',title:'Jalan kaki, sepeda, atau angkutan umum',sub:'Pilih perjalanan yang lebih ramah lingkungan jika memungkinkan',poin:3},
+{emoji:'💡',title:'Matikan listrik saat tidak dipakai',sub:'Hemat energi sehari-hari',poin:2},
+{emoji:'🍂',title:'Buat kompos di rumah',sub:'Olah sampah dapur organik yang sesuai menjadi kompos',poin:3},
+{emoji:'🌱',title:'Rawat pohon atau tanaman',sub:'Tanam dan pelihara ruang hijau yang sesuai',poin:3}
+];
+const el=id=>document.getElementById(id);
+const selected=new Set();
+const MAX=HABITS.reduce((sum,h)=>sum+h.poin,0);
+let hasResult=false;
+function getScore(chosen=selected){
+ const ids=Array.from(chosen).filter(i=>Number.isInteger(i)&&i>=0&&i<HABITS.length);
+ return {count:ids.length,points:ids.reduce((sum,i)=>sum+HABITS[i].poin,0)};
+}
+function gameLevel(points){return points===0?'Mulai dari benih':points<5?'Tunas baru':points<10?'Kebun tumbuh':points<15?'Kebun makin hijau':points<20?'Penjaga kebun':'Kebun penuh!'}
+function makeHabit(h,i){
+ const label=document.createElement('label');label.className='habit';
+ const emoji=document.createElement('span');emoji.className='emoji';emoji.textContent=h.emoji;emoji.setAttribute('aria-hidden','true');
+ const text=document.createElement('span'),name=document.createElement('span'),desc=document.createElement('span');
+ name.className='name';name.textContent=h.title;desc.className='desc';desc.textContent=h.sub;text.append(name,desc);
+ const points=document.createElement('span');points.className='points';points.textContent='+'+h.poin;
+ const input=document.createElement('input');input.type='checkbox';input.id='habit-'+i;input.addEventListener('change',()=>{if(input.checked)selected.add(i);else selected.delete(i);update()});
+ label.htmlFor=input.id;label.append(emoji,text,points,input);return label;
+}
+function init(){HABITS.forEach((h,i)=>el('habits').append(makeHabit(h,i)));update()}
+function update(){
+ const {count,points}=getScore();
+ el('habitCount').innerHTML=count+'<span>/'+HABITS.length+'</span>';
+ el('pointCount').innerHTML=points+'<span>/'+MAX+'</span>';
+ el('progress').style.width=(points/MAX*100)+'%';
+ el('progressBar').setAttribute('aria-valuenow',String(points));
+ el('level').textContent=gameLevel(points);
+ for(let i=0;i<4;i++){
+  const plot=el('plot'+i);const filled=points>=(i+1)*5,partial=points>i*5&&!filled;
+  plot.classList.toggle('grown',filled);plot.classList.toggle('partial',partial);
+ }
+ el('resetBtn').disabled=count===0&&!hasResult;
+ el('resetMobile').disabled=count===0&&!hasResult;
+ if(hasResult)renderResult();
+}
+function renderResult(){
+ const {count,points}=getScore(),trees=(points/5).toLocaleString('id-ID',{maximumFractionDigits:1});
+ el('resultTitle').textContent='🌳 '+trees+' pohon virtual';
+ el('resultDesc').textContent=count===0?'Kebunmu masih berupa benih. Satu kebiasaan kecil saja sudah bisa menjadi awal yang baik.':count===HABITS.length?'Semua 8 kebiasaan terpilih! Terus lakukan secara konsisten dan ajak orang lain ikut menjaga lingkungan.':'Bagus! Kamu mengumpulkan '+points+' poin dari '+count+' kebiasaan. Terus rawat kebiasaan baikmu.';
+ const next=HABITS.find((h,i)=>!selected.has(i));
+ el('nextHabit').textContent=next?'Coba berikutnya: '+next.title+'.':'Kebun virtualmu sudah penuh!';
+}
+function showResult(){
+ hasResult=true;el('result').hidden=false;update();
+ el('result').focus({preventScroll:true});el('result').scrollIntoView({block:'nearest'});
+}
+function reset(){
+ selected.clear();hasResult=false;
+ HABITS.forEach((h,i)=>{el('habit-'+i).checked=false});
+ el('result').hidden=true;update();
+ el('habit-0').focus({preventScroll:true});
+}
+el('calcBtn').addEventListener('click',showResult);el('calcMobile').addEventListener('click',showResult);
+el('resetBtn').addEventListener('click',reset);el('resetMobile').addEventListener('click',reset);
+init();
 </script>
 </body>
 </html>
