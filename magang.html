@@ -176,7 +176,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .guide-footer{margin-top:15px;}
 @media(max-width:600px){#fieldGuide{padding:17px;border-radius:14px}.guide-grid{grid-template-columns:1fr;}.guide-header{gap:8px}}
 
-</style>
+.change-message{flex:1;min-width:150px}.change-message .submit-note{margin:0 0 8px}.change-message button,#changeDialog button{border:1px solid #c8dacd;color:#175d4c;background:#fff;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}#changeDialog{width:min(90vw,530px);max-height:90vh;overflow:auto;padding:26px;border:1px solid #d6e6da;border-radius:20px;color:#164a40;background:#fff;box-shadow:0 25px 90px #15291b44}#changeDialog::backdrop{background:#132c2466}#changeDialog h2{margin:0 0 12px}#changeInfo{line-height:1.6}#changeFields{display:grid;gap:10px}#changeFields[hidden],#changeRequest[hidden],#changeConfirm[hidden]{display:none!important}.change-current,.change-next{padding:14px;background:#f4f7f4;border:1px solid #d9e5d9;border-radius:10px;display:grid;gap:4px}.change-next{background:#e2f2e8}.change-current small,.change-next small{color:#567569}.change-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:20px}#changeConfirm{background:#176b58;color:white}#changeDialog button:disabled{opacity:.6}</style>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10zM9 21v-8h6v8"/></symbol><symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M7 12H5a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h2zM17 12h2a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-2z"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-4M9 4v2h6V4a3 3 0 0 0-6 0zM8 12h8M8 16h8"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></symbol></svg>
@@ -278,12 +278,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 </div>
 <div class="submit-row">
-<p class="submit-note" id="errorMsg"></p>
+<div class="change-message"><p class="submit-note" id="errorMsg" aria-live="polite"></p><button type="button" id="changeRequest" hidden>Minta tautan konfirmasi perubahan bidang</button></div>
 <button id="submitBtn" type="submit">Kirim Pendaftaran</button>
 </div>
 </form>
 <dialog id="fieldGuide" aria-labelledby="fieldGuideTitle"><div class="guide-header"><div><h2 id="fieldGuideTitle">Kenali bidang di DLH</h2><p>Pilih unit yang paling sesuai dengan tujuan magang atau penelitianmu. Penempatan tetap menunggu persetujuan unit terkait.</p></div><button type="button" class="guide-close" id="guideClose" aria-label="Tutup panduan">Tutup ×</button></div><div class="guide-grid"><article class="guide-card"><h3>Penaatan &amp; kapasitas lingkungan</h3><p>Pengaduan dan sengketa lingkungan, kepatuhan usaha terhadap persetujuan lingkungan, pembinaan dan edukasi lingkungan.</p><small>Contoh minat: Hukum lingkungan, kebijakan, edukasi, pengawasan.</small><button type="button" class="guide-pick" data-field="Bidang Penaatan dan Peningkatan Kapasitas Lingkungan Hidup" aria-label="Pilih Bidang Penaatan dan Peningkatan Kapasitas Lingkungan Hidup">Pilih bidang ini →</button></article><article class="guide-card"><h3>Tata lingkungan</h3><p>Kajian lingkungan strategis, perencanaan perlindungan lingkungan, kajian dampak dan pemeliharaan lingkungan.</p><small>Contoh minat: KLHS, kajian dampak, data sumber daya alam.</small><button type="button" class="guide-pick" data-field="Bidang Tata Lingkungan" aria-label="Pilih Bidang Tata Lingkungan">Pilih bidang ini →</button></article><article class="guide-card"><h3>Pengendalian pencemaran</h3><p>Pemantauan mutu air, udara dan tanah, pencegahan serta penanganan pencemaran dan pemulihan lingkungan.</p><small>Contoh minat: Kualitas lingkungan, perubahan iklim, pemulihan.</small><button type="button" class="guide-pick" data-field="Bidang Pengendalian Pencemaran dan Kerusakan Lingkungan Hidup" aria-label="Pilih Bidang Pengendalian Pencemaran dan Kerusakan Lingkungan Hidup">Pilih bidang ini →</button></article><article class="guide-card"><h3>Sampah &amp; limbah B3</h3><p>Pengurangan dan penanganan sampah, daur ulang, pengelolaan fasilitas persampahan serta pembinaan pengelolaan limbah B3.</p><small>Contoh minat: Bank sampah, 3R, TPA/TPST, limbah B3.</small><button type="button" class="guide-pick" data-field="Bidang Pengelolaan Sampah, Limbah Bahan Berbahaya dan Beracun" aria-label="Pilih Bidang Pengelolaan Sampah, Limbah Bahan Berbahaya dan Beracun">Pilih bidang ini →</button></article><article class="guide-card"><h3>Sekretariat</h3><p>Koordinasi kegiatan, perencanaan, keuangan, kepegawaian, administrasi umum dan hubungan masyarakat.</p><small>Contoh minat: Administrasi publik, akuntansi, teknologi informasi.</small><button type="button" class="guide-pick" data-field="Sekretariat" aria-label="Pilih Sekretariat">Pilih bidang ini →</button></article><article class="guide-card"><h3>Laboratorium lingkungan</h3><p>Pelayanan pengujian contoh lingkungan, pengambilan sampel dan analisis parameter di laboratorium.</p><small>Contoh minat: Kimia, biologi, teknik lingkungan, pengujian sampel.</small><button type="button" class="guide-pick" data-field="UPTD Laboratorium Lingkungan" aria-label="Pilih UPTD Laboratorium Lingkungan">Pilih bidang ini →</button></article></div><p class="guide-footer">Ringkasan tugas dan fungsi; contoh minat bukan jaminan ketersediaan kuota atau kegiatan. <a href="https://dlh.mojokertokab.go.id/halaman/tugas-pokok-dan-fungsi-1558618077" target="_blank" rel="noopener noreferrer">Lihat tugas dan fungsi DLH</a>.</p></dialog>
-  <div class="receipt" id="receipt">
+  <dialog id="changeDialog" aria-labelledby="changeTitle"><h2 id="changeTitle">Perubahan Bidang</h2><p id="changeInfo" aria-live="polite"></p><div id="changeFields" hidden><div class="change-current"><small>Bidang saat ini</small><strong id="changeOld"></strong></div><div class="change-next"><small>Bidang yang diminta</small><strong id="changeNew"></strong></div><p>Nomor permohonan, periode dan data lain tetap sama.</p></div><div class="change-actions"><button type="button" id="changeCancel">Batal / Tutup</button><button type="button" id="changeConfirm" hidden>Ya, ganti bidang</button></div></dialog><div class="receipt" id="receipt">
     <div class="tick">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9.5 18L20 6" stroke="#2F4A3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
@@ -309,7 +309,7 @@ document.getElementById('openFieldGuide').addEventListener('click',showFieldGuid
 document.getElementById('guideClose').addEventListener('click',()=>fieldGuide.close());
 fieldGuide.querySelectorAll('button[data-field]').forEach(b=>b.addEventListener('click',()=>{
  if(!allowedFields.has(b.dataset.field))return;
- fieldSelect.value=b.dataset.field;fieldGuide.close();
+ fieldSelect.value=b.dataset.field;changeReset();fieldGuide.close();
 }));
 fieldGuide.addEventListener('close',()=>fieldSelect.focus());
 
@@ -319,8 +319,8 @@ jenisSelect.addEventListener('change',updateLaptopNote);updateLaptopNote();
 let sending=false,finished=false;
 form.addEventListener('submit',async e=>{
  e.preventDefault();
- if(sending||finished)return;
- err.textContent='';
+ if(sending||finished||changeBusy)return;
+ changeReset();err.textContent='';
  if(!form.reportValidity())return;
  const d=Object.fromEntries(new FormData(form));
  if(!allowedFields.has(d.bidang)){fieldSelect.value="";err.textContent="Pilih salah satu bidang tujuan sebelum melanjutkan.";showFieldGuide();return;}
@@ -333,7 +333,7 @@ form.addEventListener('submit',async e=>{
   if(!response.ok)throw Error('Respons tidak dapat dipastikan');
   const r=await response.json();
   if(!r||typeof r.ok!=='boolean')throw Error('Respons tidak dapat dipastikan');
-  if(!r.ok){err.textContent=r.message||'Pendaftaran belum dapat diproses. Periksa kembali isian Anda.';return;}
+  if(!r.ok){err.textContent=r.message||'Pendaftaran belum dapat diproses. Periksa kembali isian Anda.';if(r.code==='DUPLICATE'){duplicateForm={...d};changeRequest.hidden=false;}return;}
   if(!/^[A-F0-9]{8}$/i.test(String(r.ref||'')))throw Error('Nomor referensi belum diterima');
   finished=true;form.classList.add('hide');receipt.classList.add('show');
   ref.textContent='REF: SIMPUL-'+r.ref.toUpperCase();
@@ -346,6 +346,52 @@ form.addEventListener('submit',async e=>{
   if(!finished){btn.disabled=false;btn.textContent='Kirim Pendaftaran';}
  }
 });
+let duplicateForm=null,changeBusy=false;
+const changeRequest=document.getElementById('changeRequest'),changeDialog=document.getElementById('changeDialog'),changeInfo=document.getElementById('changeInfo'),changeConfirm=document.getElementById('changeConfirm'),changeCancel=document.getElementById('changeCancel'),changeFields=document.getElementById('changeFields'),changeOld=document.getElementById('changeOld'),changeNew=document.getElementById('changeNew');
+let changeToken='';
+function changeReset(){duplicateForm=null;changeRequest.hidden=true}
+form.addEventListener('input',changeReset);
+async function changeApi(action,extra){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
+ try{
+  const response=await fetch(form.action,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({api:'field-change',action,...extra}),signal:ctl.signal});
+  if(!response.ok)throw Error('Server belum dapat dihubungi.');
+  const r=await response.json();if(!r||typeof r.ok!=='boolean')throw Error('Respons server tidak valid.');
+  return r;
+ }finally{clearTimeout(timer)}
+}
+changeRequest.onclick=async()=>{
+ if(changeBusy||!duplicateForm)return;
+ changeBusy=true;changeRequest.disabled=true;btn.disabled=true;
+ try{const r=await changeApi('request',{form:duplicateForm});err.textContent=r.message||'Periksa email yang tercatat.';if(r.ok)changeReset();}
+ catch(e){err.textContent='Pengiriman tautan belum dapat dipastikan. Periksa email sebelum meminta kembali.';}
+ finally{changeBusy=false;changeRequest.disabled=false;if(!sending&&!finished)btn.disabled=false;}
+};
+function changeShow(message,fields=false){
+ changeInfo.textContent=message;changeFields.hidden=!fields;changeConfirm.hidden=!fields;
+ if(!changeDialog.open)changeDialog.showModal();
+}
+async function changeLoad(){
+ const match=location.hash.match(/^#ubah-bidang=([a-f0-9]{64})$/i);if(!match)return;
+ changeToken=match[1];history.replaceState(null,'',location.pathname+location.search);
+ changeShow('Memeriksa tautan konfirmasi…');
+ try{const r=await changeApi('inspect',{token:changeToken});
+  if(!r.ok){changeToken='';changeShow(r.message);return;}
+  changeOld.textContent=r.old;changeNew.textContent=r.next;
+  changeShow('Anda sudah mengajukan '+r.jenis.toLowerCase()+' dengan status '+r.status+'. Apakah Anda ingin mengganti bidang?',true);
+ }catch(e){changeToken='';changeShow('Tautan belum dapat diperiksa. Buka kembali tautan dari email atau hubungi Sekretariat.');}
+}
+changeConfirm.onclick=async()=>{
+ if(!changeToken||changeBusy)return;
+ changeBusy=true;changeConfirm.disabled=true;changeCancel.disabled=true;
+ try{const r=await changeApi('confirm',{token:changeToken,confirmed:true});changeToken='';changeShow(r.message||'Perubahan bidang selesai.');changeCancel.textContent='Tutup';}
+ catch(e){changeShow('Perubahan belum dapat dipastikan. Buka ulang tautan email atau hubungi Sekretariat.');}
+ finally{changeBusy=false;changeConfirm.disabled=false;changeCancel.disabled=false;}
+};
+changeCancel.onclick=()=>{if(!changeBusy){changeToken='';changeDialog.close()}};
+changeDialog.addEventListener('cancel',e=>{if(changeBusy)e.preventDefault();else changeToken=''});
+changeLoad();
+
 </script>
 </body>
 </html>
